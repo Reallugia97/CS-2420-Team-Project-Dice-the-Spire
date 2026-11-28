@@ -8,6 +8,11 @@ import edu.princeton.cs.algs4.BreadthFirstDirectedPaths;
 import edu.princeton.cs.algs4.Digraph;
 import event.EventType;
 
+/**
+ * TODO
+ * 
+ * @author Sterling + Brayden
+ */
 public class MapGenerator {
 	
 	private static final int MIN_NODES = 2;

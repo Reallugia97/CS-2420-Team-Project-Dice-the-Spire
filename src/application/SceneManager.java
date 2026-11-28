@@ -16,6 +16,11 @@ import map.MapGenerator;
 import ui.MapView;
 import ui.SceneAware;
 
+/**
+ * Handles scene swapping during the game.
+ * 
+ * @author Sterling + Brayden
+ */
 public class SceneManager {
 	private static final double DESIGN_W = 1920;
     private static final double DESIGN_H = 1080;
@@ -26,6 +31,10 @@ public class SceneManager {
     private int currentNode = -1;
     private final Set<Integer> visited = new LinkedHashSet<>();
 	
+    /**
+     * TODO
+     * @param stage
+     */
     public SceneManager(Stage stage) {
         this.stage = stage;
 
@@ -43,6 +52,9 @@ public class SceneManager {
         stage.centerOnScreen();
     }
     
+    /**
+     * Initiates a new game, generating a new map and calling showMap().
+     */
     public void startNewGame() {
     	mapGenerator = new MapGenerator();
     	mapGenerator.generate();
@@ -51,16 +63,33 @@ public class SceneManager {
     	showMap();
     }
 	
+    /**
+     * Displays the main menu screen
+     */
 	public void showMainMenu() {
 		switchTo("MainMenu");
 	}
+	
+	/**
+	 * Displays the current map.
+	 */
 	public void showMap() {
 		setRoot(new MapView(mapGenerator, currentNode, visited, this::onNodeSelected, this::showMainMenu));
 	}
+	
+	/**
+     * Displays the settings screen
+     */
 	public void showSettings() {
 		switchTo("Settings");
 	}
 	
+	/**
+	 * Handles what should happen when a node is selected and refreshes the map to
+	 * display the new position.
+	 * 
+	 * @param vertex The new node selected
+	 */
 	private void onNodeSelected(int vertex) {
 		currentNode = vertex;
 		visited.add(vertex);
@@ -68,6 +97,9 @@ public class SceneManager {
 		showMap();
 	}
 	
+	/**
+	 * Builds a new scene based on the given fxml file
+	 */
 	public void switchTo(String fxmlName) {
 		try {
 			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/" + fxmlName + ".fxml"));
@@ -84,13 +116,16 @@ public class SceneManager {
 		}
 	}
 	
+	/**
+	 * Displays the new scene
+	 */
     private void setRoot(Parent root) {
         if (root instanceof Region region) {
             region.setMinSize(DESIGN_W, DESIGN_H);
             region.setPrefSize(DESIGN_W, DESIGN_H);
             region.setMaxSize(DESIGN_W, DESIGN_H);
         }
-        scaler.getChildren().setAll(root);   // NOT scene.setRoot(...)
+        scaler.getChildren().setAll(root);  
         stage.show();
     }
 }

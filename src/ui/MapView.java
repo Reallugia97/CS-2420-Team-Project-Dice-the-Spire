@@ -23,6 +23,12 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import map.MapGenerator;
 
+/**
+ * Builds the map view and displays and handles the logic of the map digraph on
+ * the screen.
+ * 
+ * @author Sterling + Brayden
+ */
 public class MapView extends StackPane{
 	
 	private static final double W = 1920, H = 1080;
@@ -37,6 +43,14 @@ public class MapView extends StackPane{
 	private final double rowGap;
 	private final double contentHeight;
 	
+	/**
+	 * TODO
+	 * @param gen
+	 * @param currentNode
+	 * @param visited
+	 * @param onNodeSelected
+	 * @param onBack
+	 */
 	public MapView(MapGenerator gen, int currentNode, Set<Integer> visited, Consumer<Integer> onNodeSelected, Runnable onBack) {
 		this.gen = gen;
 		
@@ -119,6 +133,9 @@ public class MapView extends StackPane{
 		
 	}
 	
+	/**
+	 * Returns the icon for the given EventType
+	 */
 	private static Image imageFor(EventType type) {
 		return IMAGES.computeIfAbsent(type, t -> {
 			String path = "/images/" + t.name().toLowerCase() + ".png";
@@ -131,10 +148,16 @@ public class MapView extends StackPane{
 		});
 	}
 	
+	/**
+	 * Returns the size of the given node for scaling purposes.
+	 */
 	private double sizeOf(int v) {
 		return gen.getType(v) == EventType.BOSS ? BOSS_SIZE : NODE_SIZE;
 	}
 	
+	/**
+	 * Draws the edges of the digraph.
+	 */
 	private void addLine(Pane map, int from, int to, Set<Integer> visited) {
 		double x1 = x(from), y1 = y(from);
 		double x2 = x(to), y2 = y(to);
@@ -157,12 +180,18 @@ public class MapView extends StackPane{
 		map.getChildren().add(line);
 	}
 
+	/**
+	 * TODO
+	 */
 	private double x(int v) {
 		int count = gen.levelSize(gen.levelOf(v));
 		double slot = (W - 2 * MARGIN_X) / count;
 		return MARGIN_X + (gen.indexOf(v) + 0.5) * slot;
 	}
 	
+	/**
+	 * TODO
+	 */
 	private double y(int v) {
 		return contentHeight - MARGIN_Y - gen.levelOf(v) * rowGap;
 	}

@@ -4,6 +4,11 @@ import application.SceneManager;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 
+/**
+ * Handles the logic of the main menu buttons
+ * 
+ * @author Sterling + Brayden
+ */
 public class MainMenu implements SceneAware{
 	
 	private SceneManager sceneManager;
