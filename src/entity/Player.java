@@ -89,9 +89,13 @@ public class Player {
 		gold += i;
 	}
 	
-	public void isDead() {
-		//TODO
+	public boolean isDead() {
+		if(currentHealth <= 0) {
+			return true;
+		}
+		return false;
 	}
+	//TODO Maybe make this void
 
 	public void moveTo(int vertex) {
 		//TODO

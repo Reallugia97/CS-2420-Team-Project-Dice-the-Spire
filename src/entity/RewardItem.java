@@ -1,5 +1,5 @@
 package entity;
 
-public enum RewardItem {
+public record RewardItem(String name, String buffType, String buffAmount){
 
 }
