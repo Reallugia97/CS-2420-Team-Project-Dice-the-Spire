@@ -12,6 +12,7 @@ public class Player {
 	private String name;
 	private int maxHealth;
 	private int currentHealth;
+	private int currentDefense = 0;
 	private int gold;
 	private int currentNode;
 	private static int attackDice;
@@ -71,7 +72,7 @@ public class Player {
 	 * @return
 	 */
 	public int defend() {
-		return StdRandom.uniformInt(1, getDefendDice());
+		return currentDefense += StdRandom.uniformInt(1, getDefendDice());
 	}
 	
 	/**
@@ -79,6 +80,12 @@ public class Player {
 	 * @param i
 	 */
 	public void takeDamage(int i) {
+		if(currentDefense > 0) {
+			i -= currentDefense;
+			if(i < 0) {
+				i = 0;
+			}
+		}
 		currentHealth -= i;
 		if(currentHealth <= 0) {
 			isDead();
