@@ -11,7 +11,6 @@ import java.util.Random;
  * @author Sterling + Brayden
  */
 public class Player {
-	
 	public enum Stat {
 		GOLD(0),
 		ATTACK_DICE(1),
@@ -31,8 +30,10 @@ public class Player {
 			return min;
 		}
 	}
+	
 	private int maxHealth;
 	private int currentHealth;
+	private int currentDefense = 0;
 	private final Map<Stat, Integer> stats = new EnumMap<>(Stat.class);
 	private final Random rng = new Random();
 	private Runnable onChange = () -> {};
@@ -100,7 +101,7 @@ public class Player {
 	 * @return
 	 */
 	public int defend() {
-		return rng.nextInt(1, get(Stat.DEFEND_DICE) + 1);
+		return currentDefense += rng.nextInt(1, get(Stat.DEFEND_DICE) + 1);
 	}
 
 	/**
@@ -108,6 +109,12 @@ public class Player {
 	 * @param i
 	 */
 	public void takeDamage(int i) {
+		if(currentDefense > 0) {
+			i -= currentDefense;
+			if(i < 0) {
+				i = 0;
+			}
+		}
 		currentHealth = Math.max(0, currentHealth - i);
 		onChange.run();
 		if (currentHealth == 0 && !deathReported) {
