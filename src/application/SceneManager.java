@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
+import event.EventType;
 import javafx.beans.binding.Bindings;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Group;
@@ -84,6 +85,10 @@ public class SceneManager {
 		switchTo("Settings");
 	}
 	
+	public void showShop() {
+		switchTo("Shop");
+	}
+	
 	/**
 	 * Handles what should happen when a node is selected and refreshes the map to
 	 * display the new position.
@@ -94,7 +99,11 @@ public class SceneManager {
 		currentNode = vertex;
 		visited.add(vertex);
 		System.out.println("Entered node " + vertex + ": " + mapGenerator.getType(vertex));
+		if(mapGenerator.getType(vertex) == EventType.SHOP) {
+			showShop();
+		}else {
 		showMap();
+		}
 	}
 	
 	/**
