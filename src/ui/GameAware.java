@@ -1,6 +1,6 @@
 package ui;
 
-import application.SceneManager;
+import application.GameController;
 
 /**
  * Implemented by FXML controllers that need to switch screens. Allows the scene
@@ -8,6 +8,6 @@ import application.SceneManager;
  * 
  * @author Sterling + Brayden
  */
-public interface SceneAware {
-	void setSceneManager(SceneManager sceneManager);
+public interface GameAware {
+	void setGame(GameController game);
 }

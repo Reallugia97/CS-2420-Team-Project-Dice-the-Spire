@@ -1,19 +1,19 @@
 package ui;
 
-import application.SceneManager;
+import application.GameController;
 import javafx.scene.control.Label;
-import javafx.fxml.FXML;
 
-public class ShopView implements SceneAware {
+public class ShopView implements GameAware {
 
-	private SceneManager sceneManager;
+	private GameController game;
 	
 	//@FXML
 	private Label goldLabel;
 
+
 	@Override
-	public void setSceneManager(SceneManager sceneManager) {
-		this.sceneManager = sceneManager;
+	public void setGame(GameController game) {
+		this.game = game;
 	}
 
 	public void purchaseAttack() {
@@ -29,7 +29,8 @@ public class ShopView implements SceneAware {
 	}
 
 	public void exitShop() {
-		sceneManager.showMap();
+		game.showMap();
 	}
+
 
 }

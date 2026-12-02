@@ -1,10 +1,11 @@
 package event;
 
 import entity.Player;
+import entity.Player.Stat;
 
 public class RestEvent extends Event {
 	
-	private int healPercent;
+	private int upgradeAmount = 2;
 
 	public RestEvent(EventType type) {
 		super(type);
@@ -12,18 +13,20 @@ public class RestEvent extends Event {
 	}
 
 	
-	public void upgradeAttack(int i) {
-		Player.changeAmount(Player.getAttackDice(), i);
+	public void upgradeAttack(Player player) {
+		player.change(Stat.ATTACK_DICE, upgradeAmount);
 	}
 	
-	public void upgradeHeal(int i) {
-		Player.changeAmount(Player.getHealDice(), i);
-
+	public void upgradeHeal(Player player) {
+		player.change(Stat.HEAL_DICE, upgradeAmount);
 	}
 	
-	public void upgradeDefence(int i) {
-		Player.changeAmount(Player.getDefendDice(), i);
-
+	public void upgradeDefence(Player player) {
+		player.change(Stat.DEFEND_DICE, upgradeAmount);
+	}
+	
+	public void rest(Player player) {
+		player.heal(player.getMaxHealth() / 3);
 	}
 	
 	@Override

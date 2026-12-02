@@ -1,7 +1,9 @@
 package entity;
 
 
-import edu.princeton.cs.algs4.StdRandom;   
+import java.util.EnumMap;
+import java.util.Map;
+import java.util.Random;   
 /**
  * This class generates the all the things needed for the player to progress through the game
  * It stores and tracks information essential for the players journey through the game.
@@ -9,27 +11,51 @@ import edu.princeton.cs.algs4.StdRandom;
  * @author Sterling + Brayden
  */
 public class Player {
-	private String name;
+	public enum Stat {
+		GOLD(0),
+		ATTACK_DICE(1),
+		HEAL_DICE(1),
+		DEFEND_DICE(1),
+		ATTACK_MODIFIER(0),
+		HEAL_MODIFIER(0),
+		DEFEND_MODIFIER(0);
+		
+		private final int min;
+		
+		Stat(int min){
+			this.min = min;
+		}
+		
+		public int getMin() {
+			return min;
+		}
+	}
+	
 	private int maxHealth;
 	private int currentHealth;
 	private int currentDefense = 0;
-	private int gold;
-	private int currentNode;
-	private static int attackDice;
-	private static int healDice;
-	private static int defendDice;
+	private final Map<Stat, Integer> stats = new EnumMap<>(Stat.class);
+	private final Random rng = new Random();
+	private Runnable onChange = () -> {};
+	private Runnable onDeath = () -> {};
+	private boolean deathReported = false;
 	
-	public Player(String name, int maxHealth, int currentHealth, int gold, int currentNode, int attackDice,
-			int healDice, int defendDice) {
-		super();
-		this.name = name;
+	public Player() {
+		this(50, 50, 50, 6, 6, 6, 0, 0, 0);
+	}
+	
+	public Player(int maxHealth, int currentHealth, int gold, int attackDice,
+			int healDice, int defendDice, int attackModifier, int healModifier, int defendModifier) {
 		this.maxHealth = maxHealth;
 		this.currentHealth = currentHealth;
-		this.gold = gold;
-		this.currentNode = currentNode;
-		this.attackDice = attackDice;
-		this.healDice = healDice;
-		this.defendDice = defendDice;
+		
+		stats.put(Stat.GOLD, gold);
+		stats.put(Stat.ATTACK_DICE, attackDice);
+		stats.put(Stat.HEAL_DICE, healDice);
+		stats.put(Stat.DEFEND_DICE, defendDice);
+		stats.put(Stat.ATTACK_MODIFIER, attackModifier);
+		stats.put(Stat.HEAL_MODIFIER, healModifier);
+		stats.put(Stat.DEFEND_MODIFIER, defendModifier);
 	}
 	
 	/**
@@ -39,7 +65,7 @@ public class Player {
 	 * @return
 	 */
 	public int attack() {
-		return StdRandom.uniformInt(1, getAttackDice());
+		return rng.nextInt(1, get(Stat.ATTACK_DICE) + 1);
 	}
 	
 	/**
@@ -53,6 +79,7 @@ public class Player {
 		else {
 			currentHealth += i;
 		}
+		onChange.run();
 	}
 	
 	/**
@@ -62,7 +89,9 @@ public class Player {
 	 * @return
 	 */
 	public int heal() {
-		return StdRandom.uniformInt(1, getHealDice());
+		int healAmount = rng.nextInt(1, get(Stat.HEAL_DICE) + 1);
+		heal(healAmount);
+		return healAmount;
 	}
 	
 	/**
@@ -72,9 +101,9 @@ public class Player {
 	 * @return
 	 */
 	public int defend() {
-		return currentDefense += StdRandom.uniformInt(1, getDefendDice());
+		return currentDefense += rng.nextInt(1, get(Stat.DEFEND_DICE) + 1);
 	}
-	
+
 	/**
 	 * Removes a an amount equal to i from currentHealth
 	 * @param i
@@ -86,83 +115,42 @@ public class Player {
 				i = 0;
 			}
 		}
-		currentHealth -= i;
-		if(currentHealth <= 0) {
-			isDead();
+		currentHealth = Math.max(0, currentHealth - i);
+		onChange.run();
+		if (currentHealth == 0 && !deathReported) {
+			deathReported = true;
+			onDeath.run();
 		}
 	}
 	
-	public void changeGold(int i) {
-		gold += i;
+	public void setOnDeath(Runnable onDeath) {
+		this.onDeath = onDeath;
 	}
 	
-	public boolean isDead() {
-		if(currentHealth <= 0) {
-			return true;
-		}
-		return false;
-	}
-	//TODO Maybe make this void
-
-	public void moveTo(int vertex) {
-		//TODO
+	public void setOnChange(Runnable onChange) {
+		this.onChange = onChange;
 	}
 
-	public static void changeAmount(int dice, int changeAmount) {
-		if(dice + changeAmount < 1)
-			dice = 1;
-		else {
-			dice += changeAmount;
-		}
+	public int getMaxHealth() {
+		return maxHealth;
 	}
 	
-	/**
-	 * Returns which die they have for attacking
-	 * @return
-	 */
-	public static int getAttackDice() {
-		return attackDice;
+	public int getCurrentHealth() {
+		return currentHealth;
+	}
+
+	public void changeMaxHealth(int amount) {
+		maxHealth = Math.max(1, maxHealth + amount);
+		currentHealth = Math.min(currentHealth, maxHealth);
+		onChange.run();
 	}
 	
-	/**
-	 * Sets which specific die they have for attacking
-	 * @param attackDice
-	 */
-	public void setAttackDice(int changeAmount) {
-		changeAmount(attackDice, changeAmount);
-
+	public int get(Stat stat) {
+		return stats.get(stat);
 	}
-
-	/**
-	 * Returns which specific die they have for healing
-	 * @return
-	 */
-	public static int getHealDice() {
-		return healDice;
+	
+	public void change(Stat stat, int amount) {
+		stats.put(stat, Math.max(stat.getMin(), stats.get(stat) + amount));
+		onChange.run();
 	}
-
-	/**
-	 * Sets which specific die they have for healing
-	 * @param healDice
-	 */
-	public void setHealDice(int changeAmount) {
-		changeAmount(attackDice, changeAmount);
-	}
-
-	/**
-	 * Returns which specific die they have for defending
-	 * @return
-	 */
-	public static int getDefendDice() {
-		return defendDice;
-	}
-
-	/**
-	 * Sets which  specific die they have for defending
-	 * @param defendDice
-	 */
-	public void setDefendDice(int changeAmount) {
-		changeAmount(attackDice, changeAmount);	
-	}
-
 }

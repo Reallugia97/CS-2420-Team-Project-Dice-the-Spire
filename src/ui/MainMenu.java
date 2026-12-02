@@ -1,5 +1,6 @@
 package ui;
 
+import application.GameController;
 import application.SceneManager;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -9,18 +10,18 @@ import javafx.fxml.FXML;
  * 
  * @author Sterling + Brayden
  */
-public class MainMenu implements SceneAware{
+public class MainMenu implements GameAware{
 	
-	private SceneManager sceneManager;
+	private GameController game;
 	
 	@FXML
 	private void openMap() {
-		sceneManager.startNewGame();
+		game.startNewGame();
 	}
 	
 	@FXML
 	private void openSettings() {
-		sceneManager.showSettings();
+		game.showSettings();
 	}
 	
 	@FXML
@@ -29,7 +30,7 @@ public class MainMenu implements SceneAware{
 	}
 
 	@Override
-	public void setSceneManager(SceneManager sceneManager) {
-		this.sceneManager = sceneManager;
+	public void setGame(GameController game) {
+		this.game = game;
 	}
 }
