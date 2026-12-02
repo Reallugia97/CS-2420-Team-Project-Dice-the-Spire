@@ -80,7 +80,7 @@ public class SceneManager {
     public void bindHud(Player player) {
     	hud.bind(player);
     }
-	
+    
 	/**
 	 * Builds a new scene based on the given fxml file
 	 */
