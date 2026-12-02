@@ -53,6 +53,7 @@ public class MapView extends StackPane{
 	 */
 	public MapView(MapGenerator gen, int currentNode, Set<Integer> visited, Consumer<Integer> onNodeSelected, Runnable onBack) {
 		this.gen = gen;
+		setStyle("-fx-background-color: #c9a66b;");
 		
 		rowGap = Math.max(MIN_ROW_GAP, (H - 2 * MARGIN_Y) / gen.getDepth());
 		contentHeight = 2 * MARGIN_Y + gen.getDepth() * rowGap;

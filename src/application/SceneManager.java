@@ -15,9 +15,13 @@ import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.layout.Background;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
+import javafx.scene.paint.LinearGradient;
+import javafx.scene.paint.Paint;
+import javafx.scene.paint.RadialGradient;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import map.MapGenerator;
@@ -32,6 +36,7 @@ import ui.HudView;
 public class SceneManager {
 	private static final double DESIGN_W = 1920;
     private static final double DESIGN_H = 1080;
+    private static final Color DEFAULT_BAR = Color.web("#1f2226");
     
     private final Stage stage;
     private final GameController game;
@@ -39,6 +44,7 @@ public class SceneManager {
     private static final Set<String> NO_HUD = Set.of("MainMenu", "Settings", "GameOver");
     
     private final StackPane designPane = new StackPane();
+    private final StackPane letterbox = new StackPane(scaler);
     private final HudView hud = new HudView();
 	
     /**
@@ -49,7 +55,7 @@ public class SceneManager {
         this.stage = stage;
         this.game = game;
 
-        StackPane letterbox = new StackPane(scaler);
+        letterbox.setStyle("-fx-background-color: #1f2226;");
 
         Scene scene = new Scene(letterbox, 1280, 720);
         scene.setFill(Color.web("#1f2226"));
@@ -118,6 +124,29 @@ public class SceneManager {
         hud.setVisible(showHud);
         hud.setManaged(showHud);
         designPane.getChildren().setAll(root, hud);
+        letterbox.setStyle("-fx-background-color: " + hex(edgeColorOf(root)) + ";");
         stage.show();
+    }
+    
+    private Color edgeColorOf(Parent root) {
+    	if (!(root instanceof Region region)) {
+    		return DEFAULT_BAR;
+    	}
+    	region.applyCss();
+    	Background bg = region.getBackground();
+    	if (bg == null || bg.getFills().isEmpty()) {
+    		return DEFAULT_BAR;
+    	}
+    	
+    	Paint paint = bg.getFills().get(bg.getFills().size() - 1).getFill();
+    	if (paint instanceof Color c) return c;
+    	if (paint instanceof RadialGradient g) return g.getStops().getLast().getColor();
+    	if (paint instanceof LinearGradient g) return g.getStops().getLast().getColor();
+    	return DEFAULT_BAR;
+    }
+
+    private static String hex(Color c) {
+    	return String.format("#%02X%02X%02X",
+    			Math.round(c.getRed() * 255), Math.round(c.getGreen() * 255), Math.round(c.getBlue() * 255));
     }
 }

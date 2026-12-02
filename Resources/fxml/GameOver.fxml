@@ -1,8 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.layout.AnchorPane?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane xmlns:fx="http://javafx.com/fxml/1">
-	<!-- TODO Add Nodes -->
-</AnchorPane>
+<BorderPane styleClass="menu-root" prefHeight="1080.0" prefWidth="1920.0"
+            xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.GameOver">
+   <stylesheets>
+      <URL value="@/css/menu.css" />
+   </stylesheets>
+   <center>
+      <VBox alignment="CENTER" spacing="22.0" BorderPane.alignment="CENTER">
+         <children>
+            <VBox alignment="CENTER" maxWidth="-Infinity" spacing="10.0" styleClass="title-panel">
+               <children>
+                  <Label styleClass="title" text="Game Over" style="-fx-text-fill: #7a1f1a;" />
+                  <Label fx:id="floorLabel" style="-fx-font-size: 40px; -fx-text-fill: #3b2a14;" />
+               </children>
+               <VBox.margin>
+                  <Insets bottom="40.0" />
+               </VBox.margin>
+            </VBox>
+            <Button mnemonicParsing="false" onAction="#returnToMenu" prefHeight="94.0" prefWidth="852.0" styleClass="menu-button" text="Main Menu" />
+         </children>
+      </VBox>
+   </center>
+</BorderPane>
 

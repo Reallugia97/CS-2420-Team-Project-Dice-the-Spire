@@ -86,4 +86,11 @@ public class GameController {
     public MysteryEvent getMysteryEvent() {
     	return mysteryEvent;
     }
+    
+    public int getCurrentFloor() {
+    	if (currentNode < 0) {
+    		return 1;
+    	}
+    	return mapGenerator.levelOf(currentNode) + 1;
+    }
 }
