@@ -1,13 +1,10 @@
 package application;
 
 import java.io.IOException;
-import java.util.LinkedHashSet;
 import java.util.Set;
 
 import entity.Player;
-import event.MysteryEvent;
 import javafx.animation.PauseTransition;
-import javafx.application.Platform;
 import javafx.beans.binding.Bindings;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
@@ -24,8 +21,6 @@ import javafx.scene.paint.Paint;
 import javafx.scene.paint.RadialGradient;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-import map.MapGenerator;
-import ui.MapView;
 import ui.GameAware;
 import ui.HudView;
 /**
@@ -103,7 +98,7 @@ public class SceneManager {
 	public void switchToAfterDelay(String fxmlName, double seconds) {
 		scaler.setDisable(true); // player cant click on the old screen
 		PauseTransition pause = new PauseTransition(Duration.seconds(seconds)); // wait so the player can see the thing that killed them.
-		pause.setOnFinished(e -> switchTo(fxmlName));
+		pause.setOnFinished(_ -> switchTo(fxmlName));
 		pause.play();
 	}
 	

@@ -47,14 +47,14 @@ public class MysteryView implements GameAware {
 		
 		if (event.isFinished()) {
 			Button next = makeButton("Continue");
-			next.setOnAction(e -> game.showMap());
+			next.setOnAction(_ -> game.showMap());
 			buttonBox.getChildren().add(next);
 			return;
 		}
 		
 		for (MysteryEvent.Choice choice : event.getChoices()) {
 			Button b = makeButton(choice.label());
-			b.setOnAction(e -> {
+			b.setOnAction(_ -> {
 				resultLabel.setText(choice.run());
 				showChoices();
 			});
@@ -66,8 +66,8 @@ public class MysteryView implements GameAware {
 		Button b = new Button(text);
 		b.setPrefWidth(700);
 		b.setStyle(BUTTON_STYLE);
-		b.setOnMouseEntered(e -> b.setStyle(BUTTON_HOVER_STYLE));
-		b.setOnMouseExited(e -> b.setStyle(BUTTON_STYLE));
+		b.setOnMouseEntered(_ -> b.setStyle(BUTTON_HOVER_STYLE));
+		b.setOnMouseExited(_ -> b.setStyle(BUTTON_STYLE));
 		return b;
 	}
 	

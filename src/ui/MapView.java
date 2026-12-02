@@ -95,11 +95,11 @@ public class MapView extends StackPane{
 			if (canClick) {
 				final int vertex = v;
 				node.setCursor(Cursor.HAND);
-				node.setOnMouseClicked(e -> onNodeSelected.accept(vertex));
-				node.setOnMouseEntered(e -> {
+				node.setOnMouseClicked(_ -> onNodeSelected.accept(vertex));
+				node.setOnMouseEntered(_ -> {
 					node.setScaleX(1.15); node.setScaleY(1.15);
 				});
-				node.setOnMouseExited(e -> {
+				node.setOnMouseExited(_ -> {
 					node.setScaleX(1.0); node.setScaleY(1.0);
 				});
 			} else if (!visited.contains(v)) {
@@ -127,7 +127,7 @@ public class MapView extends StackPane{
 		Button back = new Button("Menu");
 		back.setStyle("-fx-font-size: 24px; -fx-background-color: #8b5a2b; "
 	            + "-fx-text-fill: #f5e6c4; -fx-background-radius: 6;");
-		back.setOnAction(e -> onBack.run());
+		back.setOnAction(_ -> onBack.run());
 		StackPane.setAlignment(back, Pos.TOP_LEFT);
 		StackPane.setMargin(back, new Insets(30));
 		getChildren().addAll(scroll, back);
