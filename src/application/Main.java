@@ -9,11 +9,11 @@ import javafx.stage.Stage;
  * @author Sterling + Brayden
  */
 public class Main extends Application {
+	
 	@Override
-	public void start(Stage primaryStage) {
-		primaryStage.setTitle("Dice the Spire");
-		new SceneManager(primaryStage).showMainMenu();
-		
+	public void start(Stage stage) {
+		stage.setTitle("Dice the Spire");
+		new GameController(stage).showMainMenu();
 	}
 
 	public static void main(String[] args) {

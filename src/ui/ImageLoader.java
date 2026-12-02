@@ -1,0 +1,28 @@
+package ui;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import javafx.scene.image.Image;
+
+public final class ImageLoader {
+	
+	private static final Map<String, Image> CACHE = new HashMap<>();
+	
+	private ImageLoader() {}
+	
+	public static Image load(String path) {
+		if (CACHE.containsKey(path)) {
+			return CACHE.get(path);
+		}
+		var url = ImageLoader.class.getResource(path);
+		Image image = null;
+		if (url == null) {
+			System.err.println("Missing image: " + path);
+		} else {
+			image = new Image(url.toExternalForm());
+		}
+		CACHE.put(path, image);
+		return image;
+	}
+}

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.effect.DropShadow?>
+
+<StackPane fx:controller="ui.MysteryView" prefWidth="1920"
+	prefHeight="1080"
+	style="-fx-background-color: radial-gradient(center 50% 30%, radius 90%, #4a4f58 0%, #3a3e44 45%, #1f2226 100%);"
+	xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1">
+	<children>
+		<ImageView fx:id="backgroundImage" fitWidth="1700"
+			preserveRatio="true" smooth="true" StackPane.alignment="TOP_CENTER">
+			<StackPane.margin>
+				<Insets top="80" />
+			</StackPane.margin>
+			<effect>
+				<DropShadow radius="35" spread="0.05" offsetY="10"
+					color="#000000AA" />
+			</effect>
+		</ImageView>
+		<VBox alignment="CENTER" spacing="25" maxWidth="1300"
+			maxHeight="-Infinity" StackPane.alignment="BOTTOM_CENTER"
+			style="-fx-background-color: radial-gradient(center 50% 50%, radius 80%, #e6d3a3, #c9a66b); -fx-background-radius: 12; -fx-border-color: #5a3d1e; -fx-border-width: 5; -fx-border-radius: 12; -fx-padding: 35;">
+			<StackPane.margin>
+				<Insets bottom="50" />
+			</StackPane.margin>
+			<children>
+				<Label fx:id="titleLabel"
+					style="-fx-font-size: 56px; -fx-font-weight: bold; -fx-text-fill: #3b2a14;" />
+				<Label fx:id="descriptionLabel" wrapText="true"
+					style="-fx-font-size: 28px; -fx-text-fill: #3b2a14;" />
+				<Label fx:id="resultLabel" wrapText="true"
+					style="-fx-font-size: 28px; -fx-text-fill: #2e5d34;" />
+				<VBox fx:id="buttonBox" alignment="CENTER" spacing="12" />
+			</children>
+		</VBox>
+	</children>
+</StackPane>

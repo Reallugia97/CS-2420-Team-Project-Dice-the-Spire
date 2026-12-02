@@ -6,9 +6,12 @@ import java.util.Arrays;
 import edu.princeton.cs.algs4.StdRandom;
 
 public class Enemy {
+	private final int BASE_HEALTH = 30;
+	private final int SCALER = 1;
+	
 	private String name;
 	private EnemyType tier;
-	private int maxHealth;
+	private int maxHealth = BASE_HEALTH * SCALER;
 	private int currentHealth;
 	private int attackPower;
 	private ArrayList<String>  actions;
