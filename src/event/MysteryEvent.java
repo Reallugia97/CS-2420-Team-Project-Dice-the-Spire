@@ -93,7 +93,7 @@ public class MysteryEvent extends Event {
 		}));
 
 		choices.add(new Choice("Search his workspace", () -> {
-			int gold = rng.nextInt(100, 301);
+			int gold = rng.nextInt(150, 351);
 			player.change(Stat.GOLD, gold);
 			finished = true;
 			return "You leave the blacksmith to his fate and search his workspace, finding " + gold + " gold coins.";
@@ -139,7 +139,7 @@ public class MysteryEvent extends Event {
 		description = "You find a lake with something shining at the bottom.";
 		
 		choices.add(new Choice("Dive into the lake", () ->{
-			int gold = rng.nextInt(50, 101);
+			int gold = rng.nextInt(75, 151);
 			player.change(Stat.GOLD, gold);
 			
 			choices.clear();
@@ -156,7 +156,7 @@ public class MysteryEvent extends Event {
 	private Choice diveAgainChoice(Player player) {
 		return new Choice("Dive back in and collect more gold", () -> {
 			redives++;
-			int gold = rng.nextInt(50, 101) + (20 * redives);
+			int gold = rng.nextInt(75, 151) + (20 * redives);
 			int damage = 5 * redives;
 			player.change(Stat.GOLD, gold);
 			player.takeDamage(damage);

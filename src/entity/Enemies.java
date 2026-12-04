@@ -21,18 +21,17 @@ public final class Enemies {
 	
 	private static Enemy minion(int level) {
 		// Can add more enemies here in the future and use rng to pick which one
-		return new Enemy("Skeleton", EnemyType.MINION, 12, List.of(new DebuffAction(Stat.ATTACK_DICE, -1)), level);
+		return new Enemy("Skeleton", EnemyType.MINION, 0.9, List.of(Stat.ATTACK_DICE, Stat.DEFEND_DICE, Stat.HEAL_DICE), level);
 	}
 
 	private static Enemy elite(int level) {
-		return new Enemy("Bone Knight", EnemyType.ELITE, 22,
-				List.of(new DebuffAction(Stat.ATTACK_DICE, -1), new DebuffAction(Stat.DEFEND_DICE, -1)), level);
+		return new Enemy("Bone Knight", EnemyType.ELITE, 1.0,
+				List.of(Stat.ATTACK_DICE, Stat.DEFEND_DICE, Stat.HEAL_DICE), level);
 	}
 
 	private static Enemy boss(int level) {
-		return new Enemy("Malakor of the Twin Scythes", EnemyType.BOSS, 35,
-				List.of(new DebuffAction(Stat.ATTACK_DICE, -1), new DebuffAction(Stat.DEFEND_DICE, -1),
-						new DebuffAction(Stat.HEAL_DICE, -1)),
+		return new Enemy("Malakor of the Twin Scythes", EnemyType.BOSS, 1.0,
+				List.of(Stat.ATTACK_DICE, Stat.DEFEND_DICE, Stat.HEAL_DICE),
 				level);
 	}
 }

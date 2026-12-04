@@ -2,8 +2,8 @@ package entity;
 
 public enum EnemyType {
 	MINION(1.0, 1.0), 
-	ELITE(1.75, 1.25), 
-	BOSS(3.0, 1.5);
+	ELITE(1.85, 1.25), 
+	BOSS(2.0, 1.25);
 	
 	private final double healthMult;
 	private final double damageMult;
