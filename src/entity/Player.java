@@ -42,7 +42,7 @@ public class Player {
 	private boolean deathReported = false;
 	
 	public Player() {
-		this(50, 50, 50, 6, 6, 6, 0, 0, 0);
+		this(50, 50, 100, 6, 6, 6, 0, 0, 0);
 	}
 	
 	public Player(int maxHealth, int currentHealth, int gold, int attackDice,

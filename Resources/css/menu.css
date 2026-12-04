@@ -35,3 +35,47 @@
 .menu-button:pressed {
     -fx-background-color: #6f4521;
 }
+
+.menu-button:disabled {
+    -fx-opacity: 0.55;
+}
+
+.shop-title {
+    -fx-font-size: 110px;
+}
+
+.gold-label {
+    -fx-font-size: 52px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #7a4a12;
+}
+
+.shop-card {
+    -fx-background-color: radial-gradient(center 50% 50%, radius 80%, #e6d3a3, #c9a66b);
+    -fx-background-radius: 16;
+    -fx-border-color: #5a3d1e;
+    -fx-border-width: 6;
+    -fx-border-radius: 16;
+    -fx-padding: 30;
+}
+
+.card-title {
+    -fx-font-size: 44px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3b2a14;
+}
+
+.card-text {
+    -fx-font-size: 30px;
+    -fx-text-fill: #3b2a14;
+}
+
+.card-price {
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #7a4a12;
+}
+
+.shop-button {
+    -fx-font-size: 34px;
+}
