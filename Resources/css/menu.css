@@ -40,8 +40,10 @@
     -fx-opacity: 0.55;
 }
 
+/* ---------- Shop and reward cards ---------- */
+
 .shop-title {
-    -fx-font-size: 110px;
+    -fx-font-size: 90px;
 }
 
 .gold-label {
@@ -56,7 +58,7 @@
     -fx-border-color: #5a3d1e;
     -fx-border-width: 6;
     -fx-border-radius: 16;
-    -fx-padding: 30;
+    -fx-padding: 25;
 }
 
 .card-title {
@@ -66,16 +68,76 @@
 }
 
 .card-text {
-    -fx-font-size: 30px;
+    -fx-font-size: 28px;
     -fx-text-fill: #3b2a14;
 }
 
 .card-price {
-    -fx-font-size: 34px;
+    -fx-font-size: 32px;
     -fx-font-weight: bold;
     -fx-text-fill: #7a4a12;
 }
 
+.reward-name {
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3b2a14;
+}
+
 .shop-button {
     -fx-font-size: 34px;
+}
+
+.card-button {
+    -fx-font-size: 30px;
+}
+
+.reward-dim {
+    -fx-background-color: rgba(0, 0, 0, 0.72);
+}
+
+.reward-heading {
+    -fx-font-size: 80px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f5e6c4;
+}
+
+/* ---------- Battle ---------- */
+
+.battle-panel {
+    -fx-background-color: radial-gradient(center 50% 50%, radius 80%, #e6d3a3, #c9a66b);
+    -fx-background-radius: 16;
+    -fx-border-color: #5a3d1e;
+    -fx-border-width: 6;
+    -fx-border-radius: 16;
+    -fx-padding: 25;
+}
+
+.battle-button {
+    -fx-font-size: 42px;
+}
+
+.battle-text {
+    -fx-font-size: 36px;
+    -fx-text-fill: #3b2a14;
+}
+
+.enemy-name {
+    -fx-font-size: 46px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3b2a14;
+}
+
+.battle-small {
+    -fx-font-size: 30px;
+    -fx-text-fill: #3b2a14;
+}
+
+.enemy-hp-bar {
+    -fx-accent: #b3261e;
+}
+
+.enemy-hp-bar .track {
+    -fx-background-color: #b59d6b;
+    -fx-background-radius: 6;
 }

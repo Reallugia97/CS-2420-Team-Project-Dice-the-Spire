@@ -34,15 +34,15 @@ public class Player {
 	
 	private int maxHealth;
 	private int currentHealth;
-	private int currentDefense = 0;
+	private int block = 0;
 	private final Map<Stat, Integer> stats = new EnumMap<>(Stat.class);
-	private final Random rng = new Random();
+	private static final Random rng = new Random();
 	private Runnable onChange = () -> {};
 	private Runnable onDeath = () -> {};
 	private boolean deathReported = false;
 	
 	public Player() {
-		this(50, 50, 100, 6, 6, 6, 0, 0, 0);
+		this(50, 50, 100, 6, 4, 6, 0, 0, 0);
 	}
 	
 	public Player(int maxHealth, int currentHealth, int gold, int attackDice,
@@ -59,15 +59,33 @@ public class Player {
 		stats.put(Stat.DEFEND_MODIFIER, defendModifier);
 	}
 	
+	// ------ Rolls ------
+	
 	/**
-	 * returns a random number between 1 and the size of the dice
-	 * as a integer to do damage
-	 * 
-	 * @return
+	 * Rolls the attack die plus its modifier and returns the result
 	 */
 	public int attack() {
-		return rng.nextInt(1, get(Stat.ATTACK_DICE) + 1);
+		return rng.nextInt(1, get(Stat.ATTACK_DICE) + 1) + get(Stat.ATTACK_MODIFIER);
 	}
+	
+	/**
+	 * Rolls defend die plus its modifier and returns the result
+	 */
+	public int defend() {
+		return rng.nextInt(1, get(Stat.DEFEND_DICE) + 1) + get(Stat.DEFEND_MODIFIER);
+	}
+	
+	/**
+	 * Rolls heal die plus its modifier, heals, then returns how much health was restored
+	 */
+	public int heal() {
+		int healAmount = rng.nextInt(1, get(Stat.HEAL_DICE) + 1) + get(Stat.HEAL_MODIFIER);
+		int before = currentHealth;
+		heal(healAmount);
+		return currentHealth-before;
+	}
+	
+	// ------ Health ------
 	
 	/**
 	 * Heals a an amount equal to i to currentHealth
@@ -82,56 +100,24 @@ public class Player {
 		}
 		onChange.run();
 	}
-	
-	/**
-	 * returns a random number between 1 and the size of the dice
-	 * as a integer to heal
-	 * 
-	 * @return
-	 */
-	public int heal() {
-		int healAmount = rng.nextInt(1, get(Stat.HEAL_DICE) + 1);
-		heal(healAmount);
-		return healAmount;
-	}
-	
-	/**
-	 * returns a random number between 1 and the size of the dice
-	 * as a integer to defend
-	 * 
-	 * @return
-	 */
-	public int defend() {
-		return currentDefense += rng.nextInt(1, get(Stat.DEFEND_DICE) + 1);
-	}
 
 	/**
 	 * Removes a an amount equal to i from currentHealth
 	 * @param i
 	 */
-	public void takeDamage(int i) {
-		if(currentDefense > 0) {
-			i -= currentDefense;
-			if(i < 0) {
-				i = 0;
-			}
-		}
-		currentHealth = Math.max(0, currentHealth - i);
+	public int takeDamage(int i) {
+		int absorbed = Math.min(block, i);
+		block -= absorbed;
+		int throughDamage = i - absorbed;
+		currentHealth = Math.max(0, currentHealth - throughDamage);
 		onChange.run();
 		if (currentHealth == 0 && !deathReported) {
 			deathReported = true;
 			onDeath.run();
 		}
+		return throughDamage;
 	}
 	
-	public void setOnDeath(Runnable onDeath) {
-		this.onDeath = onDeath;
-	}
-	
-	public void setOnChange(Runnable onChange) {
-		this.onChange = onChange;
-	}
-
 	public int getMaxHealth() {
 		return maxHealth;
 	}
@@ -146,6 +132,24 @@ public class Player {
 		onChange.run();
 	}
 	
+	// ------ Block ------
+	
+	public void addBlock(int amount) {
+		block += amount;
+		onChange.run();
+	}
+	
+	public void clearBlock() {
+		block = 0;
+		onChange.run();
+	}
+	
+	public int getBlock() {
+		return block;
+	}
+	
+	// ------ Stats ------
+	
 	public int get(Stat stat) {
 		return stats.get(stat);
 	}
@@ -153,5 +157,15 @@ public class Player {
 	public void change(Stat stat, int amount) {
 		stats.put(stat, Math.max(stat.getMin(), stats.get(stat) + amount));
 		onChange.run();
+	}
+	
+	// ------ Callbacks ------
+	
+	public void setOnDeath(Runnable onDeath) {
+		this.onDeath = onDeath;
+	}
+	
+	public void setOnChange(Runnable onChange) {
+		this.onChange = onChange;
 	}
 }

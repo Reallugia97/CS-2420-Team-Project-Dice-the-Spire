@@ -21,7 +21,7 @@ public class MapGenerator {
 	private static final int DEFAULT_DEPTH = 15;
 
 	private final int depth;
-	private final Random rng = new Random();
+	private static final Random rng = new Random();
 	
 	private Digraph graph;
 	private EventType[] types;

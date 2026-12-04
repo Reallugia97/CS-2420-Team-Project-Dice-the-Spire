@@ -128,7 +128,7 @@ public class MapView extends StackPane{
 		back.setStyle("-fx-font-size: 24px; -fx-background-color: #8b5a2b; "
 	            + "-fx-text-fill: #f5e6c4; -fx-background-radius: 6;");
 		back.setOnAction(_ -> onBack.run());
-		StackPane.setAlignment(back, Pos.TOP_LEFT);
+		StackPane.setAlignment(back, Pos.TOP_RIGHT);
 		StackPane.setMargin(back, new Insets(30));
 		getChildren().addAll(scroll, back);
 		
