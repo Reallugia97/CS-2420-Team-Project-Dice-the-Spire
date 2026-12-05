@@ -64,7 +64,7 @@ public class SceneManager {
         designPane.setMinSize(DESIGN_W, DESIGN_H);
         designPane.setPrefSize(DESIGN_W, DESIGN_H);
         designPane.setMaxSize(DESIGN_W, DESIGN_H);
-        StackPane.setAlignment(hud, Pos.TOP_RIGHT);
+        StackPane.setAlignment(hud, Pos.TOP_LEFT);
         StackPane.setMargin(hud, new Insets(20));
         scaler.getChildren().add(designPane);
 
@@ -81,7 +81,11 @@ public class SceneManager {
 	 */
 	public void switchTo(String fxmlName) {
 		try {
-			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/" + fxmlName + ".fxml"));
+			var url = getClass().getResource("/fxml/" + fxmlName + ".fxml");
+			if (url == null) {
+				throw new IllegalStateException("Missing FXML: /fxml/" + fxmlName + ".fxml");
+			}
+			FXMLLoader loader = new FXMLLoader(url);
 			Parent root = loader.load();
 			
 			Object controller = loader.getController();

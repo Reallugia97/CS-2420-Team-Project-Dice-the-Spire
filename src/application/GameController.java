@@ -3,6 +3,10 @@ package application;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
+import entity.Battle;
+import entity.Enemies;
+import entity.Enemy;
+import entity.EnemyType;
 import entity.Player;
 import event.MysteryEvent;
 import javafx.application.Platform;
@@ -18,6 +22,7 @@ public class GameController {
     private Player player;
     private MysteryEvent mysteryEvent;
 	private final SceneManager sceneManager;
+	private Battle currentBattle;
 	
 	public GameController(Stage stage) {
 		this.sceneManager = new SceneManager(stage, this);
@@ -63,6 +68,23 @@ public class GameController {
 		sceneManager.switchToAfterDelay("GameOver", 1.5);
 	}
 	
+    private void startBattle(EnemyType tier) {
+    	Enemy enemy = Enemies.create(tier, mapGenerator.levelOf(currentNode));
+    	currentBattle = new Battle(player, enemy);
+    	sceneManager.switchTo("Battle");
+    }
+    
+    /**
+     * Called when the player clicks coninue after winning a battle
+     */
+    public void finishBattle() {
+    	if (currentBattle.getEnemy().getTier() == EnemyType.BOSS) {
+    		showMainMenu(); // TODO Victory screen (Maybe in the future more boss floors)
+    	} else {
+    		showMap();
+    	}
+    }
+	
 	/**
 	 * Handles what should happen when a node is selected and refreshes the map to
 	 * display the new position.
@@ -77,6 +99,7 @@ public class GameController {
 			case SHOP -> sceneManager.switchTo("Shop");
 			case MYSTERY -> sceneManager.switchTo("MysteryEvent");
 			case REST -> sceneManager.switchTo("Rest");
+			case MINION, ELITE, BOSS -> startBattle(EnemyType.valueOf(mapGenerator.getType(vertex).name()));
 			default -> showMap();
 		}
 	}
@@ -95,4 +118,8 @@ public class GameController {
     	}
     	return mapGenerator.levelOf(currentNode) + 1;
     }
+
+	public Battle getBattle() {
+		return currentBattle;
+	}
 }

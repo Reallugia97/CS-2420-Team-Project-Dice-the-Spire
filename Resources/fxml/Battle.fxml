@@ -1,24 +1,75 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.image.Image?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.shape.Line?>
-<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: radial-gradient(center 50% 50%, radius 80%, #e6d3a3, #c9a66b);" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.BattleView">
+<StackPane prefHeight="1080.0" prefWidth="1920.0" styleClass="menu-root"
+           xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.BattleView">
+   <stylesheets>
+      <URL value="@/css/menu.css" />
+   </stylesheets>
    <children>
-      <Button layoutX="53.0" layoutY="296.0" mnemonicParsing="false" onAction="#attack" text="Attack" />
-      <Button layoutX="167.0" layoutY="295.0" mnemonicParsing="false" onAction="#defend" text="Defend" />
-      <Button layoutX="58.0" layoutY="348.0" mnemonicParsing="false" onAction="#heal" text="Heal" />
-      <Button layoutX="173.0" layoutY="348.0" mnemonicParsing="false" text="Stats" />
-      <Line endX="100.0" startX="-100.0" />
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="263.0" layoutX="11.0" layoutY="18.0" stroke="#e6d3a3" strokeType="INSIDE" width="576.0" />
-      <ImageView fitHeight="183.0" fitWidth="145.0" layoutX="32.0" layoutY="80.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../images/Hero_1.png" />
-         </image>
+      <ImageView fx:id="backgroundImage" fitWidth="1700.0" pickOnBounds="true" preserveRatio="true" smooth="true" StackPane.alignment="TOP_CENTER">
+         <StackPane.margin>
+            <Insets top="140.0" />
+         </StackPane.margin>
       </ImageView>
+      <VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" spacing="20.0" StackPane.alignment="TOP_RIGHT">
+         <StackPane.margin>
+            <Insets right="20.0" top="20.0" />
+         </StackPane.margin>
+         <children>
+            <VBox maxHeight="-Infinity" maxWidth="-Infinity" prefWidth="500.0" spacing="10.0" style="-fx-padding: 14 22 14 22; -fx-background-color: radial-gradient(center 50% 50%, radius 80%, #e6d3a3, #c9a66b); -fx-background-radius: 12; -fx-border-color: #5a3d1e; -fx-border-width: 4; -fx-border-radius: 12;">
+               <children>
+                  <Label fx:id="enemyNameLabel" maxWidth="456.0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #3b2a14;" wrapText="true" />
+                  <HBox alignment="CENTER_LEFT" spacing="16.0">
+                     <children>
+                        <ProgressBar fx:id="enemyHpBar" prefHeight="24.0" prefWidth="300.0" progress="1.0" style="-fx-accent: #b3261e;" />
+                        <Label fx:id="enemyHpLabel" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #3b2a14;" />
+                     </children>
+                  </HBox>
+                  <Label fx:id="intentLabel" maxWidth="456.0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #3b2a14;" wrapText="true" />
+               </children>
+            </VBox>
+            <ImageView fx:id="enemyImage" fitHeight="340.0" pickOnBounds="true" preserveRatio="true" smooth="true" />
+         </children>
+      </VBox>
+      <HBox alignment="BOTTOM_CENTER" maxHeight="-Infinity" spacing="30.0" StackPane.alignment="BOTTOM_CENTER">
+         <StackPane.margin>
+            <Insets bottom="40.0" />
+         </StackPane.margin>
+         <children>
+            <VBox fx:id="actionBox" alignment="CENTER" minWidth="520.0" prefHeight="400.0" prefWidth="520.0" spacing="12.0" styleClass="battle-panel">
+               <children>
+                  <Label fx:id="actionsLabel" styleClass="battle-small" />
+                  <Button mnemonicParsing="false" onAction="#attack" prefHeight="84.0" prefWidth="440.0" styleClass="menu-button, battle-button" text="Attack" />
+                  <Button mnemonicParsing="false" onAction="#defend" prefHeight="84.0" prefWidth="440.0" styleClass="menu-button, battle-button" text="Defend" />
+                  <Button mnemonicParsing="false" onAction="#heal" prefHeight="84.0" prefWidth="440.0" styleClass="menu-button, battle-button" text="Heal" />
+               </children>
+            </VBox>
+            <StackPane alignment="TOP_LEFT" prefHeight="400.0" prefWidth="1100.0" styleClass="battle-panel">
+               <children>
+                  <Label fx:id="logLabel" prefWidth="1020.0" styleClass="battle-text" wrapText="true" />
+               </children>
+            </StackPane>
+         </children>
+      </HBox>
+      <StackPane fx:id="rewardOverlay" managed="false" styleClass="reward-dim" visible="false">
+         <children>
+            <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" spacing="40.0">
+               <children>
+                  <Label styleClass="reward-heading" text="Choose a Reward" />
+                  <HBox fx:id="rewardBox" alignment="CENTER" spacing="50.0" />
+               </children>
+            </VBox>
+         </children>
+      </StackPane>
    </children>
-</AnchorPane>
+</StackPane>

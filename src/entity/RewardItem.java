@@ -1,5 +1,7 @@
 package entity;
 
-public record RewardItem(String name, String buffType, String buffAmount){
+import entity.Player.Stat;
+
+public record RewardItem(String name, Stat buffType, int buffAmount){
 
 }

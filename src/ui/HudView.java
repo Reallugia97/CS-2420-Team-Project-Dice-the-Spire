@@ -12,8 +12,11 @@ import javafx.scene.layout.VBox;
 public class HudView extends VBox {
 	
 	private static final String TEXT_STYLE = "-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #3b2a14;";
+	private static final String BLOCK_ACTIVE = "-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1f5f8b;";
+	private static final String BLOCK_IDLE = "-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #8a7a5a;";
 	
 	private final Label hpLabel = new Label();
+	private final Label blockLabel = new Label();
 	private final Label goldLabel = new Label();
 	private final Label attackLabel = new Label();
 	private final Label healLabel = new Label();
@@ -38,12 +41,12 @@ public class HudView extends VBox {
 			l.setStyle(TEXT_STYLE);
 		}
 		
-		HBox top = new HBox(16, hpLabel, hpBar, goldLabel);
+		HBox top = new HBox(16, hpLabel, hpBar, blockLabel);
 		top.setAlignment(Pos.CENTER_LEFT);
-		HBox dice = new HBox(26, attackLabel, healLabel, defendLabel);
-		dice.setAlignment(Pos.CENTER_LEFT);
+		HBox bottom = new HBox(26, goldLabel, attackLabel, healLabel, defendLabel);
+		bottom.setAlignment(Pos.CENTER_LEFT);
 		
-		getChildren().addAll(top, dice);
+		getChildren().addAll(top, bottom);
 	}
 	
 	public void bind(Player player) {
@@ -57,12 +60,20 @@ public class HudView extends VBox {
 		int cur = player.getCurrentHealth();
 		hpLabel.setText("HP: " + cur + "/" + max);
 		hpBar.setProgress(max == 0 ? 0 : (double) cur / max);
+		
+		int block = player.getBlock();
+		blockLabel.setText("Block: " + block);
+		blockLabel.setStyle(block > 0 ? BLOCK_ACTIVE : BLOCK_IDLE);
+		
 		goldLabel.setText("Gold: " + player.get(Stat.GOLD));
 		attackLabel.setText("ATK: " + dieText(Stat.ATTACK_DICE, Stat.ATTACK_MODIFIER));
 		healLabel.setText("HEAL: " + dieText(Stat.HEAL_DICE, Stat.HEAL_MODIFIER));
 		defendLabel.setText("DEF: " + dieText(Stat.DEFEND_DICE, Stat.DEFEND_MODIFIER));
 	}
 	
+	/**
+	 * Foramts a die and its modifier. ex. d6+2
+	 */
 	private String dieText(Stat dice, Stat modifier) {
 		int mod = player.get(modifier);
 		return "d" + player.get(dice) + (mod > 0 ? "+" + mod : mod < 0 ? String.valueOf(mod) : "");

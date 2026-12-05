@@ -1,95 +1,86 @@
 package ui;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 import application.GameController;
 import entity.Player;
 import entity.Player.Stat;
+import entity.Reward;
+import entity.RewardItem;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.GridPane;
 
+/**
+ * Handles the logic for buttons and labels in the shop UI
+ * 
+ * @author Brayden + Sterling
+ */
 public class ShopView implements GameAware {
+	
+	@FXML private GridPane cardGrid;
+	@FXML private Label shopMessageLabel;
 
 	private GameController game;
 	private Player player;
-	private final Random rng = new Random();
-	@FXML private Label shopMessageLabel;
-	@FXML private Label attackCostLabel;
-	@FXML private Label healCostLabel;
-	@FXML private Label defendCostLabel;
-	private int attackCost;
-	private int healCost;
-	private int defendCost;
-	private boolean attackPurchased = false;
-	private boolean healPurchased = false;
-	private boolean defendPurchased = false;
+	private final List<RewardItem> stock = new ArrayList<>();
+	private final List<RewardCard> cards = new ArrayList<>();
+	private final List<Integer> prices = new ArrayList<>();
+	private boolean[] sold;
 
 	@Override
 	public void setGame(GameController game) {
 		this.game = game;
 		player = game.getPlayer();
-		attackCost = rng.nextInt(20, 31);
-		attackCostLabel.setText("Price: " + attackCost);
-		healCost = rng.nextInt(20, 31);
-		healCostLabel.setText("Price: " + healCost);
-		defendCost = rng.nextInt(20, 31);
-		defendCostLabel.setText("Price: " + defendCost);
-
-	}
-
-	public void purchaseAttack() {
-		if(player.get(Stat.GOLD) >= attackCost && attackPurchased == false){
-			player.change(Stat.GOLD, -attackCost);
-			player.change(Stat.ATTACK_DICE, 1);
-			shopMessageLabel.setText("Attack Upgraded");
-			attackPurchased = true;
+		
+		stock.addAll(Reward.shopStock());
+		sold = new boolean[stock.size()];
+		
+		for (int i = 0; i < stock.size(); i++) {
+			RewardItem item = stock.get(i);
+			int price = Reward.rollPrice(Reward.tierOf(item));
+			prices.add(price);
 			
-		}else if(attackPurchased == true) {
-			shopMessageLabel.setText("Sold Out");
-			}else {
-			shopMessageLabel.setText("Not enough gold!");
+			RewardCard card = new RewardCard(item, player, "Price: " + price + " gold", "Buy");
+			final int index = i;
+			card.getButton().setOnAction(_ -> buy(index));
+			cards.add(card);
+			cardGrid.add(card, i % 3, i / 3); // three cars per row
+		}
+		refreshButtons();
+	}
+	
+	private void buy(int index) {
+		int price = prices.get(index);
+		player.change(Stat.GOLD, -price);
+		Reward.apply(stock.get(index), player);
+		sold[index] = true;
+		shopMessageLabel.setText("Bought " + stock.get(index).name() + "!");
+		refreshButtons();
+	}
+	
+	/**
+	 * Disables each card's button when it is sold out or too expensive.
+	 */
+	private void refreshButtons() {
+		for (int i = 0; i < cards.size(); i++) {
+			RewardCard card = cards.get(i);
+			card.refresh(player);
+			if (sold[i]) {
+				card.getButton().setText("Sold Out");
+				card.getButton().setDisable(true);
+			} else {
+				card.getButton().setText("Buy");
+				card.getButton().setDisable(player.get(Stat.GOLD) < prices.get(i));
+			}
 		}
 	}
 	
-	public void purchaseHeal() {
-		if(healPurchased == true) {
-			shopMessageLabel.setText("Sold Out!");
-
-		}
-		if(player.get(Stat.GOLD) >= healCost && healPurchased == false){
-			player.change(Stat.GOLD, -healCost);
-			player.change(Stat.HEAL_DICE, 1);
-			shopMessageLabel.setText("Heal Upgraded");
-			healPurchased = true;
-
-		}else if(healPurchased == true) {
-			shopMessageLabel.setText("Sold Out!");
-			}else {
-			shopMessageLabel.setText("Not enough gold!");
-			}
-	}
-
-	public void purchaseDefense(){
-		if(defendPurchased == true) {
-			shopMessageLabel.setText("Sold Out!");
-
-		}
-		if(player.get(Stat.GOLD) >= defendCost && defendPurchased == false){
-			player.change(Stat.GOLD, -defendCost);
-			player.change(Stat.DEFEND_DICE, 1);
-			shopMessageLabel.setText("Defence Upgraded");
-			defendPurchased = true;
-
-		}else if(defendPurchased == true) {
-			shopMessageLabel.setText("Sold Out!");
-			}else {
-			shopMessageLabel.setText("Not enough gold!");
-			}
-	}
-	
+	@FXML
 	public void exitShop() {
 		game.showMap();
 	}
-
-
 }
