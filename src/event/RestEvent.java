@@ -9,7 +9,6 @@ public class RestEvent extends Event {
 
 	public RestEvent(EventType type) {
 		super(type);
-		// TODO Auto-generated constructor stub
 	}
 
 	
