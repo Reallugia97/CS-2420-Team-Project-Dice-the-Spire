@@ -28,11 +28,12 @@ public class Enemy {
 	private final int maxHealth;
 	private final int level;
 	private final List<Stat> debuffStats;
-	private final Random rng = new Random();
+	private static final Random rng = new Random();
 	
 	private int currentHealth;
 	private int turn = 0;			// how many turns the enemy has taken, used for dificulty scaling
 	private EnemyAction nextAction;
+	private DiceRoll lastRoll;
 	
 	/**
 	 * 
@@ -50,7 +51,14 @@ public class Enemy {
 	}
 	
 	public String takeTurn(Player target) {
-		String result = name + " " + nextAction.perform(target);
+		String result;
+		if (nextAction instanceof AttackAction attack) {
+			lastRoll = attack.roll();
+			result = name + " " + attack.perform(target, lastRoll);
+		} else {
+			lastRoll = null;
+			result = name + " " + nextAction.perform(target);
+		}
 		turn++;
 		chooseNextAction();
 		return result;
@@ -91,4 +99,5 @@ public class Enemy {
 	public EnemyType getTier() 	   	   { return tier; }
 	public int getMaxHealth() 	  	   { return maxHealth; }
 	public int getCurrentHealth() 	   { return currentHealth; }
+	public DiceRoll getLastRoll()      { return lastRoll; }
 }

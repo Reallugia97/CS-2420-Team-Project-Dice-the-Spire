@@ -18,8 +18,10 @@ public class Battle {
 	private final Enemy enemy;
 	private final Map<Stat, Integer> diceAtStart = new EnumMap<>(Stat.class);
 	private final Random rng = new Random();
+	private final List<DiceRoll> rolls = new ArrayList<>();
 	
 	private int actionsLeft = ACTIONS_PER_TURN;
+	private boolean enemyTurnPending = false;
 	private boolean over = false;
 	private boolean playerWon = false;
 	private List<RewardItem> rewardOptions = List.of();
@@ -37,6 +39,7 @@ public class Battle {
 		if (over) return new ArrayList<>();
 		List<String> log = new ArrayList<>();
 		int damage = player.attack();
+		rolls.add(player.getLastRoll());
 		enemy.takeDamage(damage);
 		log.add("You attack " + enemy.getName() + " for " + damage + " damage.");
 		return afterPlayerAction(log);
@@ -46,6 +49,7 @@ public class Battle {
 		if (over) return new ArrayList<>();
 		List<String> log = new ArrayList<>();
 		int amount = player.defend();
+		rolls.add(player.getLastRoll());
 		player.addBlock(amount);
 		log.add("You brace yourself and gain " + amount + " block.");
 		return afterPlayerAction(log);
@@ -55,6 +59,7 @@ public class Battle {
 		if (over) return new ArrayList<>();
 		List<String> log = new ArrayList<>();
 		int healed = player.heal();
+		rolls.add(player.getLastRoll());
 		log.add("You recover " + healed + " HP.");
 		return afterPlayerAction(log);
 	}
@@ -65,11 +70,22 @@ public class Battle {
 			return log;
 		}
 		actionsLeft--;
-		if (actionsLeft > 0) {
-			return log;
+		if (actionsLeft == 0) {
+			enemyTurnPending = true;
 		}
 		
+		return log;
+	}
+	
+	public List<String> enemyTurn() {
+		List<String> log = new ArrayList<>();
+		if (over || !enemyTurnPending) return log;
+		enemyTurnPending = false;
+		
 		log.add(enemy.takeTurn(player));
+		if (enemy.getLastRoll() != null) {
+			rolls.add(enemy.getLastRoll());
+		}
 		player.clearBlock();
 		actionsLeft = ACTIONS_PER_TURN;
 		if (player.getCurrentHealth() == 0) {
@@ -111,7 +127,14 @@ public class Battle {
 		}
 	}
 	
+	public List<DiceRoll> drainRolls() {
+		List<DiceRoll> out = new ArrayList<>(rolls);
+		rolls.clear();
+		return out;
+	}
+	
 	public Enemy getEnemy() 				   { return enemy; }
+	public boolean isEnemyTurnPending()		   { return enemyTurnPending; }
 	public boolean isOver()					   { return over; }
 	public boolean playerWon()				   { return playerWon; }
 	public int getActionsLeft()				   { return actionsLeft; }

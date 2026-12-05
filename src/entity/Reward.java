@@ -27,7 +27,7 @@ public class Reward {
 			new RewardItem("Cracked Vial", Stat.HEAL_DICE, 1));
 			
 	private static final List<RewardItem> MEDIUM_POOL = List.of(
-			new RewardItem("Bronze Greatsword", Stat.ATTACK_DICE, 3),
+			new RewardItem("Iron Greatsword", Stat.ATTACK_DICE, 3),
 			new RewardItem("Whetstone", Stat.ATTACK_MODIFIER, 2),
 			new RewardItem("Weighted Hilt", Stat.ATTACK_MODIFIER, 1),
 			new RewardItem("Iron Chestplate", Stat.DEFEND_DICE, 3),
@@ -102,6 +102,15 @@ public class Reward {
 	
 	public static void apply(RewardItem item, Player player) {
 		player.change(item.buffType(), item.buffAmount());
+		
+		switch (item.name()) {
+			case "Worn Dagger"		 -> player.addWeapon(Player.Weapon.DAGGER);
+			case "Chipped Axe" 		 -> player.addWeapon(Player.Weapon.AXE);
+			case "Rusty Sword"		 -> player.addWeapon(Player.Weapon.SWORD);
+			case "Iron Greatsword"   -> player.addWeapon(Player.Weapon.GREATSWORD);
+			case "Dragonbone Katana" -> player.addWeapon(Player.Weapon.KATANA);
+			default -> {}
+		}
 	}
 	
 	public static String describe(RewardItem item, Player player) {

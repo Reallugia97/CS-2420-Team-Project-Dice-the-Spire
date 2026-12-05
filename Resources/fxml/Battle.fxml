@@ -9,67 +9,110 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.ScrollPane?>
 
-<StackPane prefHeight="1080.0" prefWidth="1920.0" styleClass="menu-root"
-           xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.BattleView">
-   <stylesheets>
-      <URL value="@/css/menu.css" />
-   </stylesheets>
-   <children>
-      <ImageView fx:id="backgroundImage" fitWidth="1700.0" pickOnBounds="true" preserveRatio="true" smooth="true" StackPane.alignment="TOP_CENTER">
-         <StackPane.margin>
-            <Insets top="140.0" />
-         </StackPane.margin>
-      </ImageView>
-      <VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" spacing="20.0" StackPane.alignment="TOP_RIGHT">
-         <StackPane.margin>
-            <Insets right="20.0" top="20.0" />
-         </StackPane.margin>
-         <children>
-            <VBox maxHeight="-Infinity" maxWidth="-Infinity" prefWidth="500.0" spacing="10.0" style="-fx-padding: 14 22 14 22; -fx-background-color: radial-gradient(center 50% 50%, radius 80%, #e6d3a3, #c9a66b); -fx-background-radius: 12; -fx-border-color: #5a3d1e; -fx-border-width: 4; -fx-border-radius: 12;">
-               <children>
-                  <Label fx:id="enemyNameLabel" maxWidth="456.0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #3b2a14;" wrapText="true" />
-                  <HBox alignment="CENTER_LEFT" spacing="16.0">
-                     <children>
-                        <ProgressBar fx:id="enemyHpBar" prefHeight="24.0" prefWidth="300.0" progress="1.0" style="-fx-accent: #b3261e;" />
-                        <Label fx:id="enemyHpLabel" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #3b2a14;" />
-                     </children>
-                  </HBox>
-                  <Label fx:id="intentLabel" maxWidth="456.0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #3b2a14;" wrapText="true" />
-               </children>
-            </VBox>
-            <ImageView fx:id="enemyImage" fitHeight="340.0" pickOnBounds="true" preserveRatio="true" smooth="true" />
-         </children>
-      </VBox>
-      <HBox alignment="BOTTOM_CENTER" maxHeight="-Infinity" spacing="30.0" StackPane.alignment="BOTTOM_CENTER">
-         <StackPane.margin>
-            <Insets bottom="40.0" />
-         </StackPane.margin>
-         <children>
-            <VBox fx:id="actionBox" alignment="CENTER" minWidth="520.0" prefHeight="400.0" prefWidth="520.0" spacing="12.0" styleClass="battle-panel">
-               <children>
-                  <Label fx:id="actionsLabel" styleClass="battle-small" />
-                  <Button mnemonicParsing="false" onAction="#attack" prefHeight="84.0" prefWidth="440.0" styleClass="menu-button, battle-button" text="Attack" />
-                  <Button mnemonicParsing="false" onAction="#defend" prefHeight="84.0" prefWidth="440.0" styleClass="menu-button, battle-button" text="Defend" />
-                  <Button mnemonicParsing="false" onAction="#heal" prefHeight="84.0" prefWidth="440.0" styleClass="menu-button, battle-button" text="Heal" />
-               </children>
-            </VBox>
-            <StackPane alignment="TOP_LEFT" prefHeight="400.0" prefWidth="1100.0" styleClass="battle-panel">
-               <children>
-                  <Label fx:id="logLabel" prefWidth="1020.0" styleClass="battle-text" wrapText="true" />
-               </children>
-            </StackPane>
-         </children>
-      </HBox>
-      <StackPane fx:id="rewardOverlay" managed="false" styleClass="reward-dim" visible="false">
-         <children>
-            <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" spacing="40.0">
-               <children>
-                  <Label styleClass="reward-heading" text="Choose a Reward" />
-                  <HBox fx:id="rewardBox" alignment="CENTER" spacing="50.0" />
-               </children>
-            </VBox>
-         </children>
-      </StackPane>
-   </children>
+<StackPane prefHeight="1080.0" prefWidth="1920.0"
+	styleClass="menu-root" xmlns="http://javafx.com/javafx/26"
+	xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.BattleView">
+	<stylesheets>
+		<URL value="@/css/menu.css" />
+	</stylesheets>
+	<children>
+		<ImageView fx:id="backgroundImage" fitWidth="1700.0"
+			pickOnBounds="true" preserveRatio="true" smooth="true"
+			StackPane.alignment="TOP_CENTER">
+			<StackPane.margin>
+				<Insets top="0.0" />
+			</StackPane.margin>
+		</ImageView>
+		<ImageView fx:id="enemyImage" fitHeight="660.0"
+			pickOnBounds="true" preserveRatio="true" smooth="true"
+			StackPane.alignment="TOP_LEFT">
+			<StackPane.margin>
+				<Insets left="955.0" top="100.0" />
+			</StackPane.margin>
+		</ImageView>
+		<VBox alignment="TOP_CENTER" maxHeight="-Infinity"
+			maxWidth="-Infinity" spacing="20.0" StackPane.alignment="TOP_RIGHT">
+			<StackPane.margin>
+				<Insets right="20.0" top="20.0" />
+			</StackPane.margin>
+			<children>
+				<VBox maxHeight="-Infinity" maxWidth="-Infinity"
+					prefWidth="500.0" spacing="10.0"
+					style="-fx-padding: 14 22 14 22; -fx-background-color: radial-gradient(center 50% 50%, radius 80%, #e6d3a3, #c9a66b); -fx-background-radius: 12; -fx-border-color: #5a3d1e; -fx-border-width: 4; -fx-border-radius: 12;">
+					<children>
+						<Label fx:id="enemyNameLabel" maxWidth="456.0"
+							style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #3b2a14;"
+							wrapText="true" />
+						<HBox alignment="CENTER_LEFT" spacing="16.0">
+							<children>
+								<ProgressBar fx:id="enemyHpBar" prefHeight="24.0"
+									prefWidth="300.0" progress="1.0" style="-fx-accent: #b3261e;" />
+								<Label fx:id="enemyHpLabel"
+									style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #3b2a14;" />
+							</children>
+						</HBox>
+						<Label fx:id="intentLabel" maxWidth="456.0"
+							style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #3b2a14;"
+							wrapText="true" />
+					</children>
+				</VBox>
+			</children>
+		</VBox>
+		<HBox alignment="BOTTOM_CENTER" maxHeight="-Infinity"
+			spacing="30.0" StackPane.alignment="BOTTOM_CENTER">
+			<StackPane.margin>
+				<Insets bottom="40.0" />
+			</StackPane.margin>
+			<children>
+				<VBox fx:id="actionBox" alignment="CENTER" minWidth="520.0"
+					prefHeight="400.0" prefWidth="520.0" spacing="12.0"
+					styleClass="battle-panel">
+					<children>
+						<Label fx:id="actionsLabel" styleClass="battle-small" />
+						<Button mnemonicParsing="false" onAction="#attack"
+							prefHeight="84.0" prefWidth="440.0"
+							styleClass="menu-button, battle-button" text="Attack" />
+						<Button mnemonicParsing="false" onAction="#defend"
+							prefHeight="84.0" prefWidth="440.0"
+							styleClass="menu-button, battle-button" text="Defend" />
+						<Button mnemonicParsing="false" onAction="#heal"
+							prefHeight="84.0" prefWidth="440.0"
+							styleClass="menu-button, battle-button" text="Heal" />
+					</children>
+				</VBox>
+				<StackPane alignment="TOP_LEFT" prefHeight="400.0"
+					prefWidth="1100.0" styleClass="battle-panel">
+					<children>
+						<ScrollPane fx:id="logScroll" fitToWidth="true"
+							hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" prefHeight="180.0"
+							maxHeight="180.0"
+							style="-fx-background: transparent; -fx-background-color: transparent;">
+							<content>
+								<Label fx:id="logLabel" styleClass="battle-text"
+									style="-fx-font-size: 38px;" wrapText="true" />
+							</content>
+						</ScrollPane>
+						<HBox fx:id="diceBox" alignment="BOTTOM_RIGHT"
+							maxHeight="-Infinity" maxWidth="-Infinity"
+							mouseTransparent="true" spacing="12.0"
+							StackPane.alignment="BOTTOM_RIGHT" />
+					</children>
+				</StackPane>
+			</children>
+		</HBox>
+		<StackPane fx:id="rewardOverlay" managed="false"
+			styleClass="reward-dim" visible="false">
+			<children>
+				<VBox alignment="CENTER" maxHeight="-Infinity"
+					maxWidth="-Infinity" spacing="40.0">
+					<children>
+						<Label styleClass="reward-heading" text="Choose a Reward" />
+						<HBox fx:id="rewardBox" alignment="CENTER" spacing="50.0" />
+					</children>
+				</VBox>
+			</children>
+		</StackPane>
+	</children>
 </StackPane>
