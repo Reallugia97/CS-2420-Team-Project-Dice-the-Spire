@@ -29,6 +29,9 @@ public class ShopView implements GameAware {
 	private final List<Integer> prices = new ArrayList<>();
 	private boolean[] sold;
 
+	/**
+	 * Generates items to go in the shop in a grid pattern
+	 */
 	@Override
 	public void setGame(GameController game) {
 		this.game = game;

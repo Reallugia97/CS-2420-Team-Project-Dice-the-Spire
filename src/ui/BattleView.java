@@ -56,6 +56,9 @@ public class BattleView implements GameAware {
 	private Enemy enemy;
 	private final Random rng = new Random();
 	
+	/**
+	 * Sets up the Battle view with Player, Enemy, and Weapons
+	 */
 	@Override
 	public void setGame(GameController game) {
 		this.game = game;
@@ -86,7 +89,11 @@ public class BattleView implements GameAware {
 			beat.play();
 		});
 	}
-	
+	/**
+	 * Shows all the things that happened after a short delay
+	 * @param action
+	 * @param then
+	 */
 	private void resolve(Supplier<List<String>> action, Runnable then) {
 		player.holdUpdates(true);
 		List<String> lines = action.get();

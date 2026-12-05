@@ -53,7 +53,9 @@ public class Player {
 	private Runnable onDeath = () -> {};
 	private boolean deathReported = false;
 	private boolean holdUpdates = false;
-	
+	/**
+	 * Calls the Player constructor with default values selected
+	 */
 	public Player() {
 		this(50, 50, 100, 6, 6, 6, 0, 0, 0);
 	}
@@ -151,6 +153,10 @@ public class Player {
 		return currentHealth;
 	}
 
+	/**
+	 * Changes the maximum health not only current
+	 * @param amount
+	 */
 	public void changeMaxHealth(int amount) {
 		maxHealth = Math.max(1, maxHealth + amount);
 		currentHealth = Math.min(currentHealth, maxHealth);

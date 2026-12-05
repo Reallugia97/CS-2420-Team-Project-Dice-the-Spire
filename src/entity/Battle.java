@@ -103,6 +103,10 @@ public class Battle {
 		return log;
 	}
 	
+	/**
+	 * Rewards Gold and Items when battle is won
+	 * @param log
+	 */
 	private void win(List<String> log) {
 		over = true;
 		playerWon = true;

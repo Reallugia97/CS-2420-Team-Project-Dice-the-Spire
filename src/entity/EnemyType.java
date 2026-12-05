@@ -18,19 +18,12 @@ public enum EnemyType {
 		this.damageMult = damageMult;
 	}
 	
-	/**
-	 * 
-	 * gets the Health Multiplier for enemy
-	 * @return
-	 */
+	
 	public double getHealthMult() {
 		return healthMult;
 	}
 	
-	/**
-	 * Gets the Damage multiplier for enemy
-	 * @return
-	 */
+	
 	public double getDamageMult() {
 		return damageMult;
 	}

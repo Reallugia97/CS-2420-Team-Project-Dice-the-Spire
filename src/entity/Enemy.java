@@ -41,9 +41,6 @@ public class Enemy {
 	private EnemyAction nextAction;
 	private DiceRoll lastRoll;
 	
-	/**
-	 * 
-	 */
 	public Enemy(String name, EnemyType tier, double healthFactor, List<Stat> debuffStats, int level) {
 		this.name = name;
 		this.tier = tier;

@@ -43,7 +43,8 @@ public class SceneManager {
     private final HudView hud = new HudView();
 	
     /**
-     * TODO
+     * Sets the styling and makes sure the UI is scaled to
+     * the window size
      * @param stage
      */
     public SceneManager(Stage stage, GameController game) {
