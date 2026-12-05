@@ -3,7 +3,11 @@ package entity;
 /**
  * Defines different enemy tiers available through the game
  * 
- * @author sterling + Brayden 
+ * @team_Name Dice the Spire
+ * @team_Members SterlingTurner, BraydenBigelow
+ * @course_and_Section CS-2420, section 001
+ * @project_Name Team Project - Fall 2026
+ * @author Sterling + Brayden 
  */
 public enum EnemyType {
 	MINION(1.0, 1.0), 

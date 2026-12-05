@@ -6,6 +6,10 @@ import entity.Player.Stat;
  * This class describes and performs debuff attacks which are specifically for 
  * the enemy to use against the player
  * 
+ * @team_Name Dice the Spire
+ * @team_Members SterlingTurner, BraydenBigelow
+ * @course_and_Section CS-2420, section 001
+ * @project_Name Team Project - Fall 2026
  * @author Brayden
  */
 public record DebuffAction(Stat stat, double percent) implements EnemyAction {

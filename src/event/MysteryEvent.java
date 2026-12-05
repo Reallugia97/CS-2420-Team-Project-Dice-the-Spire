@@ -14,7 +14,11 @@ import entity.Player.Stat;
  *Selects mystery scenarios and manages player choices,
  * rewards, and negative effects.
  * 
- * @author sterling + Brayden
+ * @team_Name Dice the Spire
+ * @team_Members SterlingTurner, BraydenBigelow
+ * @course_and_Section CS-2420, section 001
+ * @project_Name Team Project - Fall 2026
+ * @author Sterling + Brayden
  */
 public class MysteryEvent {
 	

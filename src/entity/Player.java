@@ -12,6 +12,10 @@ import java.util.Set;
  * including health, gold, block, dice sizes, and dice modifiers.
  * Handles the player's combat actions and stat changes.
  *
+ * @team_Name Dice the Spire
+ * @team_Members SterlingTurner, BraydenBigelow
+ * @course_and_Section CS-2420, section 001
+ * @project_Name Team Project - Fall 2026
  * @author Sterling + Brayden
  */
 public class Player {
