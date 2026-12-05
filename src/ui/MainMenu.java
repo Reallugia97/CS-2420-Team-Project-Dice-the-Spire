@@ -1,7 +1,6 @@
 package ui;
 
 import application.GameController;
-import application.SceneManager;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 

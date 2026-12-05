@@ -34,7 +34,7 @@ public class MysteryView implements GameAware {
 		this.game = game;
 		this.event = game.getMysteryEvent();
 		
-		event.execute(game.getPlayer());
+		event.start(game.getPlayer());
 
 		backgroundImage.setImage(
 				ImageLoader.load("/images/backgrounds/mystery_" + event.getScenario().name().toLowerCase() + ".png"));

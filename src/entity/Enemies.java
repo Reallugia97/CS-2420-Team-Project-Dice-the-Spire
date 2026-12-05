@@ -1,13 +1,9 @@
 package entity;
 
 import java.util.List;
-import java.util.Random;
-
 import entity.Player.Stat;
 
 public final class Enemies {
-	
-	private static final Random rng = new Random();
 	
 	private Enemies() {}
 	
