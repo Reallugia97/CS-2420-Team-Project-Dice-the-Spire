@@ -12,6 +12,10 @@ import javafx.scene.layout.VBox;
  * Displays mystery event descriptions, available choices, 
  * and the results of player decisions.
  * 
+ * @team_Name Dice the Spire
+ * @team_Members SterlingTurner, BraydenBigelow
+ * @course_and_Section CS-2420, section 001
+ * @project_Name Team Project - Fall 2026
  * @author Brayden
  */
 public class MysteryView implements GameAware {

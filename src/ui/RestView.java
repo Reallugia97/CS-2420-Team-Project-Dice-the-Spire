@@ -8,6 +8,10 @@ import entity.Player.Stat;
 /**
  * Handles the player's choices and button actions during a rest event.
  * 
+ * @team_Name Dice the Spire
+ * @team_Members SterlingTurner, BraydenBigelow
+ * @course_and_Section CS-2420, section 001
+ * @project_Name Team Project - Fall 2026
  * @author sterling
  */
 

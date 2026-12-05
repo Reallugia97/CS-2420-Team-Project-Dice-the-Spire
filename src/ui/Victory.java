@@ -11,8 +11,12 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.TextAlignment;
 
 /**
- * Controlls the logic of the victory screen
+ * Controls the logic of the victory screen
  * 
+ * @team_Name Dice the Spire
+ * @team_Members SterlingTurner, BraydenBigelow
+ * @course_and_Section CS-2420, section 001
+ * @project_Name Team Project - Fall 2026
  * @author Brayden + Sterling
  */
 public class Victory implements GameAware{

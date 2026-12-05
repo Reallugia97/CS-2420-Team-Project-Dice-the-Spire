@@ -15,6 +15,10 @@ import javafx.scene.text.TextAlignment;
 /**
  * A card showing one reward, with a glow that depends on the tier of reward.
  * 
+ * @team_Name Dice the Spire
+ * @team_Members SterlingTurner, BraydenBigelow
+ * @course_and_Section CS-2420, section 001
+ * @project_Name Team Project - Fall 2026
  * @author Brayden B
  */
 public class RewardCard extends VBox {
