@@ -2,7 +2,7 @@ package entity;
 
 
 import java.util.EnumMap;
-
+import java.util.List;
 import java.util.Map;
 import java.util.Random;   
 /**
@@ -37,6 +37,7 @@ public class Player {
 	private int block = 0;
 	private final Map<Stat, Integer> stats = new EnumMap<>(Stat.class);
 	private static final Random rng = new Random();
+	private DiceRoll lastRoll;
 	private Runnable onChange = () -> {};
 	private Runnable onDeath = () -> {};
 	private boolean deathReported = false;
@@ -65,24 +66,36 @@ public class Player {
 	 * Rolls the attack die plus its modifier and returns the result
 	 */
 	public int attack() {
-		return rng.nextInt(1, get(Stat.ATTACK_DICE) + 1) + get(Stat.ATTACK_MODIFIER);
+		return roll(Stat.ATTACK_DICE, Stat.ATTACK_MODIFIER);
 	}
 	
 	/**
 	 * Rolls defend die plus its modifier and returns the result
 	 */
 	public int defend() {
-		return rng.nextInt(1, get(Stat.DEFEND_DICE) + 1) + get(Stat.DEFEND_MODIFIER);
+		return roll(Stat.DEFEND_DICE, Stat.DEFEND_MODIFIER);
 	}
 	
 	/**
 	 * Rolls heal die plus its modifier, heals, then returns how much health was restored
 	 */
 	public int heal() {
-		int healAmount = rng.nextInt(1, get(Stat.HEAL_DICE) + 1) + get(Stat.HEAL_MODIFIER);
+		int healAmount = roll(Stat.HEAL_DICE, Stat.HEAL_MODIFIER);
 		int before = currentHealth;
 		heal(healAmount);
 		return currentHealth-before;
+	}
+	
+	private int roll(Stat dice, Stat modifier) {
+		int sides = get(dice);
+		int value = rng.nextInt(1, sides+1);
+		int bonus = get(modifier);
+		lastRoll = new DiceRoll(true, sides, List.of(value), bonus);
+		return value + bonus;
+	}
+	
+	public DiceRoll getLastRoll() {
+		return lastRoll;
 	}
 	
 	// ------ Health ------
