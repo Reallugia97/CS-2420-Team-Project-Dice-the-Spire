@@ -2,7 +2,8 @@ package ui;
 
 import application.GameController;
 import entity.Player;
-import event.RestEvent;
+import entity.Player.Stat;
+
 
 /**
  * Handles the player's choices and button actions during a rest event.
@@ -14,7 +15,8 @@ public class RestView implements GameAware{
 	
 	private GameController game;
 	private Player player; 
-	private RestEvent restEvent = new RestEvent();
+	private int upgradeAmount = 2;
+
 
 	@Override
 	public void setGame(GameController game) {
@@ -27,7 +29,7 @@ public class RestView implements GameAware{
 	 * Upgrades attack dice + modifier
 	 */
 	public void upgradeAttack() {
-		restEvent.upgradeAttack(player);
+		player.change(Stat.ATTACK_MODIFIER, upgradeAmount);
 		game.showMap();
 	}
 	
@@ -35,7 +37,7 @@ public class RestView implements GameAware{
 	 * Upgrades Heal dice + modifier
 	 */
 	public void upgradeHeal() {
-		restEvent.upgradeHeal(player);
+		player.change(Stat.HEAL_MODIFIER, upgradeAmount);
 		game.showMap();
 	}
 	
@@ -43,7 +45,7 @@ public class RestView implements GameAware{
 	 * Upgrades Defence dice  modifier
 	 */
 	public void upgradeDefence() {
-		restEvent.upgradeDefence(player);
+		player.change(Stat.DEFEND_MODIFIER, upgradeAmount);
 		game.showMap();
 	}
 	
@@ -51,7 +53,7 @@ public class RestView implements GameAware{
 	 * Heals for a percentage health declared in RestEvent
 	 */
 	public void rest() {
-		restEvent.rest(player);
+		player.heal(player.getMaxHealth() * 0.30);
 		game.showMap();
 	}
 
