@@ -16,7 +16,7 @@ import entity.Player.Stat;
  * 
  * @author sterling + Brayden
  */
-public class MysteryEvent extends Event {
+public class MysteryEvent {
 	
 	public enum Scenario {
 		BLACKSMITH, SUNKEN_TREASURE, POTION
@@ -38,7 +38,6 @@ public class MysteryEvent extends Event {
 	
 
 	public MysteryEvent() {
-		super(EventType.MYSTERY);
 		fillPool();
 	}
 	
@@ -50,8 +49,7 @@ public class MysteryEvent extends Event {
 		}
 	}
 
-	@Override
-	public void execute(Player player) {
+	public void start(Player player) {
 		scenario = eventPool.dequeue();
 		eventPool.enqueue(scenario);
 		
@@ -120,8 +118,8 @@ public class MysteryEvent extends Event {
 				player.change(Stat.DEFEND_DICE, defend);
 				player.change(Stat.HEAL_DICE, heal);
 
-				return "As you drink the potion you feel a rush of energy though your body. Your attack, defend, and heal dice were improved by "
-						+ attack + ", " + defend + ", and " + heal + " respectivly.";
+				return "As you drink the potion you feel a rush of energy though your body. Your attack, heal, and defend dice were improved by "
+						+ attack + ", " + heal + ", and " + defend + " respectivly.";
 			} else {
 				int loss = player.getMaxHealth() / 5;
 				player.changeMaxHealth(-loss);

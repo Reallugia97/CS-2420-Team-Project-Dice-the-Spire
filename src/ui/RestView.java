@@ -3,7 +3,6 @@ package ui;
 import application.GameController;
 import entity.Player;
 import event.RestEvent;
-import event.EventType;
 
 /**
  * Handles the player's choices and button actions during a rest event.
@@ -15,7 +14,7 @@ public class RestView implements GameAware{
 	
 	private GameController game;
 	private Player player; 
-	private RestEvent restEvent = new RestEvent(EventType.REST);
+	private RestEvent restEvent = new RestEvent();
 
 	@Override
 	public void setGame(GameController game) {

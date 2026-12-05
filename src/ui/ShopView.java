@@ -2,15 +2,12 @@ package ui;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
-
 import application.GameController;
 import entity.Player;
 import entity.Player.Stat;
 import entity.Reward;
 import entity.RewardItem;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 

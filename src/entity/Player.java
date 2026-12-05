@@ -2,9 +2,11 @@ package entity;
 
 
 import java.util.EnumMap;
-
+import java.util.EnumSet;
+import java.util.List;
 import java.util.Map;
-import java.util.Random;   
+import java.util.Random;
+import java.util.Set;   
 /**
  * Stores and manages the player's stats throughoy the game,
  * including health, gold, block, dice sizes, and dice modifiers.
@@ -33,14 +35,24 @@ public class Player {
 		}
 	}
 	
+	/**
+	 * Weapons the player can visually hold during battle
+	 */
+	public enum Weapon {
+		DAGGER, AXE, SWORD, GREATSWORD, KATANA
+	}
+	
 	private int maxHealth;
 	private int currentHealth;
 	private int block = 0;
 	private final Map<Stat, Integer> stats = new EnumMap<>(Stat.class);
+	private final Set<Weapon> weapons = EnumSet.of(Weapon.DAGGER);
 	private static final Random rng = new Random();
+	private DiceRoll lastRoll;
 	private Runnable onChange = () -> {};
 	private Runnable onDeath = () -> {};
 	private boolean deathReported = false;
+	private boolean holdUpdates = false;
 	
 	public Player() {
 		this(50, 50, 100, 6, 6, 6, 0, 0, 0);
@@ -66,24 +78,36 @@ public class Player {
 	 * Rolls the attack die plus its modifier and returns the result
 	 */
 	public int attack() {
-		return rng.nextInt(1, get(Stat.ATTACK_DICE) + 1) + get(Stat.ATTACK_MODIFIER);
+		return roll(Stat.ATTACK_DICE, Stat.ATTACK_MODIFIER);
 	}
 	
 	/**
 	 * Rolls defend die plus its modifier and returns the result
 	 */
 	public int defend() {
-		return rng.nextInt(1, get(Stat.DEFEND_DICE) + 1) + get(Stat.DEFEND_MODIFIER);
+		return roll(Stat.DEFEND_DICE, Stat.DEFEND_MODIFIER);
 	}
 	
 	/**
 	 * Rolls heal die plus its modifier, heals, then returns how much health was restored
 	 */
 	public int heal() {
-		int healAmount = rng.nextInt(1, get(Stat.HEAL_DICE) + 1) + get(Stat.HEAL_MODIFIER);
+		int healAmount = roll(Stat.HEAL_DICE, Stat.HEAL_MODIFIER);
 		int before = currentHealth;
 		heal(healAmount);
 		return currentHealth-before;
+	}
+	
+	private int roll(Stat dice, Stat modifier) {
+		int sides = get(dice);
+		int value = rng.nextInt(1, sides+1);
+		int bonus = get(modifier);
+		lastRoll = new DiceRoll(true, sides, List.of(value), bonus);
+		return value + bonus;
+	}
+	
+	public DiceRoll getLastRoll() {
+		return lastRoll;
 	}
 	
 	// ------ Health ------
@@ -149,6 +173,26 @@ public class Player {
 		return block;
 	}
 	
+	// ------ Weapon ------
+	
+	public void addWeapon(Weapon weapon) {
+		weapons.add(weapon);
+	}
+	
+	/**
+	 * Finds the highest quality weapon the player owns, used to decide what weapon
+	 * the player should hold during combat.
+	 */
+	public Weapon getBestWeapon() {
+		Weapon[] all = Weapon.values();
+		for (int i = all.length - 1; i >= 0; i--) {
+			if (weapons.contains(all[i])) {
+				return all[i];
+			}
+		}
+		return Weapon.DAGGER; // Default weapon
+	}
+	
 	// ------ Stats ------
 	
 	public int get(Stat stat) {
@@ -166,7 +210,21 @@ public class Player {
 		this.onDeath = onDeath;
 	}
 	
-	public void setOnChange(Runnable onChange) {
-		this.onChange = onChange;
+	public void setOnChange(Runnable listener) {
+		this.onChange = () -> {
+			if (!holdUpdates) {
+				listener.run();
+			}
+		};
+	}
+	
+	/**
+	 * While held, change notifications (like HUD refreshs) are postpones.
+	 */
+	public void holdUpdates(boolean hold) {
+		holdUpdates = hold;
+		if (!hold) {
+			onChange.run();
+		}
 	}
 }
