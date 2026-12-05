@@ -24,7 +24,6 @@
                </VBox.margin>
             </VBox>
             <Button mnemonicParsing="false" onAction="#openMap" prefHeight="94.0" prefWidth="852.0" styleClass="menu-button" text="Play" />
-            <Button mnemonicParsing="false" onAction="#openSettings" prefHeight="94.0" prefWidth="852.0" styleClass="menu-button" text="Settings" />
             <Button mnemonicParsing="false" onAction="#quitGame" prefHeight="94.0" prefWidth="852.0" styleClass="menu-button" text="Exit" />
          </children>
       </VBox>

@@ -20,12 +20,6 @@ public class MainMenu implements GameAware{
 	}
 
 	@FXML
-	private void openSettings() {
-		game.showSettings();
-	}
-	
-
-	@FXML
 	private void quitGame() {
 		Platform.exit();
 	}

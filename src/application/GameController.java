@@ -64,14 +64,7 @@ public class GameController {
 	public void showMap() {
 		sceneManager.setRoot(new MapView(mapGenerator, currentNode, visited, this::onNodeSelected, this::showMainMenu));
 	}
-	
-	/**
-     * Displays the settings screen
-     */
-	public void showSettings() {
-		sceneManager.switchTo("Settings");
-	}
-	
+
 	/**
 	 * Displays the GameOver Screen
 	 */
