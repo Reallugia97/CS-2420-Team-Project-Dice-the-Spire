@@ -99,6 +99,9 @@ public class MapGenerator {
 		}
 	}
 	
+	/**
+	 * Identifies which row (depth in graph) each node sits in and its left to right position in that row
+	 */
 	private void determineLevels() {
 		BreadthFirstDirectedPaths bfs = new BreadthFirstDirectedPaths(graph, getStartNodes());
 		
