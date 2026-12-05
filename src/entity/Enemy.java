@@ -28,7 +28,7 @@ public class Enemy {
 	private final int maxHealth;
 	private final int level;
 	private final List<Stat> debuffStats;
-	private final Random rng = new Random();
+	private static final Random rng = new Random();
 	
 	private int currentHealth;
 	private int turn = 0;			// how many turns the enemy has taken, used for dificulty scaling

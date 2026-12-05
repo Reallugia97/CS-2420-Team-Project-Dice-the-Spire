@@ -21,6 +21,7 @@ public class Battle {
 	private final List<DiceRoll> rolls = new ArrayList<>();
 	
 	private int actionsLeft = ACTIONS_PER_TURN;
+	private boolean enemyTurnPending = false;
 	private boolean over = false;
 	private boolean playerWon = false;
 	private List<RewardItem> rewardOptions = List.of();
@@ -69,9 +70,17 @@ public class Battle {
 			return log;
 		}
 		actionsLeft--;
-		if (actionsLeft > 0) {
-			return log;
+		if (actionsLeft == 0) {
+			enemyTurnPending = true;
 		}
+		
+		return log;
+	}
+	
+	public List<String> enemyTurn() {
+		List<String> log = new ArrayList<>();
+		if (over || !enemyTurnPending) return log;
+		enemyTurnPending = false;
 		
 		log.add(enemy.takeTurn(player));
 		if (enemy.getLastRoll() != null) {
@@ -125,6 +134,7 @@ public class Battle {
 	}
 	
 	public Enemy getEnemy() 				   { return enemy; }
+	public boolean isEnemyTurnPending()		   { return enemyTurnPending; }
 	public boolean isOver()					   { return over; }
 	public boolean playerWon()				   { return playerWon; }
 	public int getActionsLeft()				   { return actionsLeft; }

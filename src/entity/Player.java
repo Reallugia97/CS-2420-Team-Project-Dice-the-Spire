@@ -2,9 +2,11 @@ package entity;
 
 
 import java.util.EnumMap;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Random;   
+import java.util.Random;
+import java.util.Set;   
 /**
  * This class generates the all the things needed for the player to progress through the game
  * It stores and tracks information essential for the players journey through the game.
@@ -32,15 +34,24 @@ public class Player {
 		}
 	}
 	
+	/**
+	 * Weapons the player can visually hold during battle
+	 */
+	public enum Weapon {
+		DAGGER, AXE, SWORD, GREATSWORD, KATANA
+	}
+	
 	private int maxHealth;
 	private int currentHealth;
 	private int block = 0;
 	private final Map<Stat, Integer> stats = new EnumMap<>(Stat.class);
+	private final Set<Weapon> weapons = EnumSet.of(Weapon.DAGGER);
 	private static final Random rng = new Random();
 	private DiceRoll lastRoll;
 	private Runnable onChange = () -> {};
 	private Runnable onDeath = () -> {};
 	private boolean deathReported = false;
+	private boolean holdUpdates = false;
 	
 	public Player() {
 		this(50, 50, 100, 6, 6, 6, 0, 0, 0);
@@ -161,6 +172,26 @@ public class Player {
 		return block;
 	}
 	
+	// ------ Weapon ------
+	
+	public void addWeapon(Weapon weapon) {
+		weapons.add(weapon);
+	}
+	
+	/**
+	 * Finds the highest quality weapon the player owns, used to decide what weapon
+	 * the player should hold during combat.
+	 */
+	public Weapon getBestWeapon() {
+		Weapon[] all = Weapon.values();
+		for (int i = all.length - 1; i >= 0; i--) {
+			if (weapons.contains(all[i])) {
+				return all[i];
+			}
+		}
+		return Weapon.DAGGER; // Default weapon
+	}
+	
 	// ------ Stats ------
 	
 	public int get(Stat stat) {
@@ -178,7 +209,21 @@ public class Player {
 		this.onDeath = onDeath;
 	}
 	
-	public void setOnChange(Runnable onChange) {
-		this.onChange = onChange;
+	public void setOnChange(Runnable listener) {
+		this.onChange = () -> {
+			if (!holdUpdates) {
+				listener.run();
+			}
+		};
+	}
+	
+	/**
+	 * While held, change notifications (like HUD refreshs) are postpones.
+	 */
+	public void holdUpdates(boolean hold) {
+		holdUpdates = hold;
+		if (!hold) {
+			onChange.run();
+		}
 	}
 }

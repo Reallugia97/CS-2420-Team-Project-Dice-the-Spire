@@ -65,7 +65,7 @@ public class GameController {
 	}
 	
 	private void showGameOver() {
-		sceneManager.switchToAfterDelay("GameOver", 1.5);
+		sceneManager.switchToAfterDelay("GameOver", 2.5);
 	}
 	
     private void startBattle(EnemyType tier) {
