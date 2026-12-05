@@ -27,6 +27,10 @@ import map.MapGenerator;
  * Builds and displays the directed graph representing the game
  * map and handles player node selection.
  * 
+ * @team_Name Dice the Spire
+ * @team_Members SterlingTurner, BraydenBigelow
+ * @course_and_Section CS-2420, section 001
+ * @project_Name Team Project - Fall 2026
  * @author Brayden
  */
 public class MapView extends StackPane{

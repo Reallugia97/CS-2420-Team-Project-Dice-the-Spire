@@ -14,6 +14,10 @@ import javafx.scene.layout.VBox;
  * and dice sizes for the player in the top left corner of every 
  * screen, excluding menu, settings, and death screen.
  * 
+ * @team_Name Dice the Spire
+ * @team_Members SterlingTurner, BraydenBigelow
+ * @course_and_Section CS-2420, section 001
+ * @project_Name Team Project - Fall 2026
  * @author Brayden
  */
 public class HudView extends VBox {
