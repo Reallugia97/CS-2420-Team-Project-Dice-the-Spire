@@ -12,7 +12,7 @@ import entity.Player.Stat;
  * @team_Members SterlingTurner, BraydenBigelow
  * @course_and_Section CS-2420, section 001
  * @project_Name Team Project - Fall 2026
- * @author sterling
+ * @author Sterling
  */
 
 public class RestView implements GameAware{
