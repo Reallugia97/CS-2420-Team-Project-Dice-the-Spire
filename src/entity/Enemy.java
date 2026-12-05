@@ -14,7 +14,7 @@ import entity.Player.Stat;
 public class Enemy {
 	
 	// Overall difficulty adjustment
-	private static final double HEALTH_SCALE = 0.1;
+	private static final double HEALTH_SCALE = 1.0;
 	private static final double DAMAGE_SCALE = 1.0;
 	
 	// Specific difficulty tuning
