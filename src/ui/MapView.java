@@ -44,7 +44,7 @@ public class MapView extends StackPane{
 	private final double contentHeight;
 	
 	/**
-	 * TODO
+	 * Creates dimensions, layout, and styling for the map view
 	 * @param gen
 	 * @param currentNode
 	 * @param visited
@@ -182,7 +182,7 @@ public class MapView extends StackPane{
 	}
 
 	/**
-	 * TODO
+	 * Sets the x margin of the map
 	 */
 	private double x(int v) {
 		int count = gen.levelSize(gen.levelOf(v));
@@ -191,7 +191,7 @@ public class MapView extends StackPane{
 	}
 	
 	/**
-	 * TODO
+	 * Sets the y margin of the map
 	 */
 	private double y(int v) {
 		return contentHeight - MARGIN_Y - gen.levelOf(v) * rowGap;

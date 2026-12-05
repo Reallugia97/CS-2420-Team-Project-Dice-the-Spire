@@ -5,9 +5,9 @@ import java.util.Map;
 
 import javafx.scene.image.Image;
 /**
- * Allows ability to load images into differene events
+ * Allows ability to load and cache images into different events
  * 
- * @author sterling + Braydenq
+ * @author sterling + Brayden
  */
 public final class ImageLoader {
 	

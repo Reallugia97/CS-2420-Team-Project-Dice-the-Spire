@@ -13,25 +13,18 @@ public class MainMenu implements GameAware{
 	
 	private GameController game;
 	
-	/**
-	 * Starts new game
-	 */
+
 	@FXML
 	private void openMap() {
 		game.startNewGame();
 	}
-	
-	/**
-	 * Opens the settings
-	 */
+
 	@FXML
 	private void openSettings() {
 		game.showSettings();
 	}
 	
-	/**
-	 * Exits the game
-	 */
+
 	@FXML
 	private void quitGame() {
 		Platform.exit();

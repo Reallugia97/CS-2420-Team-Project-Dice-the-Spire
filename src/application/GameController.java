@@ -72,10 +72,17 @@ public class GameController {
 		sceneManager.switchTo("Settings");
 	}
 	
+	/**
+	 * Displays the GameOver Screen
+	 */
 	private void showGameOver() {
 		sceneManager.switchToAfterDelay("GameOver", 2.5);
 	}
 	
+	/**
+	 * Creates enemy and displays the Battle screen
+	 * @param tier
+	 */
     private void startBattle(EnemyType tier) {
     	Enemy enemy = Enemies.create(tier, mapGenerator.levelOf(currentNode));
     	currentBattle = new Battle(player, enemy);
@@ -83,7 +90,7 @@ public class GameController {
     }
     
     /**
-     * Called when the player clicks coninue after winning a battle
+     * Called when the player clicks continue after winning a battle
      */
     public void finishBattle() {
     	if (currentBattle.getEnemy().getTier() == EnemyType.BOSS) {

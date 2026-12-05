@@ -45,7 +45,9 @@ public class MapGenerator {
 		determineLevels();
 		assignTypes();
 	}
-	
+	/**
+	 * Building a list representation of the graph called scaffolding
+	 */
 	private void buildGraph() {
 		List<List<Integer>> scaffold = new ArrayList<>();
 		int total = 0;
@@ -60,7 +62,11 @@ public class MapGenerator {
 		for (int l = 0; l < depth; l++)
 			connect(scaffold.get(l), scaffold.get(l + 1));
 	}
-	
+	/**
+	 * Connects lower and upper scaffolding
+	 * @param lower
+	 * @param upper
+	 */
 	private void connect(List<Integer> lower, List<Integer> upper) {
 		int n = lower.size();
 		int m = upper.size();
@@ -121,6 +127,10 @@ public class MapGenerator {
 		}
 	}
 	
+	/**
+	 * Assigns what each node is the last node is always Boss
+	 * and the node leading to the Boss are always rest
+	 */
 	private void assignTypes() {
 		types = new EventType[graph.V()];
 		
@@ -134,6 +144,11 @@ public class MapGenerator {
 		}
 	}
 	
+	/**
+	 * Returns true if node is Boss
+	 * @param v
+	 * @return
+	 */
 	private boolean leadsToBoss(int v) {
 		for (int w : graph.adj(v)) {
 			if (isBoss(w))
@@ -141,7 +156,11 @@ public class MapGenerator {
 		}
 		return false;
 	}
-	
+	/**
+	 * Determines percentage chance of every node type
+	 * 
+	 * @return
+	 */
 	private EventType roll() {
 		int r = rng.nextInt(100);
 		if (r < 40) return EventType.MINION;

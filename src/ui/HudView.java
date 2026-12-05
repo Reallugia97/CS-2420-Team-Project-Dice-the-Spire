@@ -32,6 +32,11 @@ public class HudView extends VBox {
 	
 	private Player player;
 	
+	/**
+	 * Creates the dimensions, styling, and layout of the HUD
+	 * 
+	 * @author sterling + Brayden
+	 */
 	public HudView() {
 		setSpacing(10);
 		setPadding(new Insets(14, 22, 14, 22));
@@ -56,12 +61,19 @@ public class HudView extends VBox {
 		getChildren().addAll(top, bottom);
 	}
 	
+	/**
+	 * Binds the HUD do the Player 
+	 * @param player
+	 */
 	public void bind(Player player) {
 		this.player = player;
 		player.setOnChange(this::refresh);
 		refresh();
 	}
 	
+	/**
+	 * Updates the HUD based on damage taken or upgrades earned
+	 */
 	private void refresh() {
 		int max = player.getMaxHealth();
 		int cur = player.getCurrentHealth();
