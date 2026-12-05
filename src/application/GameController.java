@@ -87,7 +87,7 @@ public class GameController {
      */
     public void finishBattle() {
     	if (currentBattle.getEnemy().getTier() == EnemyType.BOSS) {
-    		showMainMenu(); // TODO Victory screen (Maybe in the future more boss floors)
+    		sceneManager.switchTo("Victory");
     	} else {
     		showMap();
     	}

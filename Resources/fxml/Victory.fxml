@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+
+<BorderPane styleClass="menu-root" prefHeight="1080.0"
+	prefWidth="1920.0" xmlns="http://javafx.com/javafx/26"
+	xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.Victory">
+	<stylesheets>
+		<URL value="@/css/menu.css" />
+	</stylesheets>
+	<center>
+		<VBox alignment="CENTER" spacing="22.0"
+			BorderPane.alignment="CENTER">
+			<children>
+				<VBox alignment="CENTER" maxWidth="-Infinity" spacing="10.0"
+					styleClass="title-panel">
+					<children>
+						<Label styleClass="title" text="Victory!"
+							style="-fx-text-fill: #2e6b2e;" />
+						<Label fx:id="bossLabel"
+							style="-fx-font-size: 40px; -fx-text-fill: #3b2a14;" />
+						<Label fx:id="statsLabel"
+							style="-fx-font-size: 40px; -fx-text-fill: #3b2a14;" />
+						<HBox fx:id="diceBox" alignment="CENTER" spacing="40.0">
+							<VBox.margin>
+								<Insets top="20.0" />
+							</VBox.margin>
+						</HBox>
+					</children>
+					<VBox.margin>
+						<Insets bottom="40.0" />
+					</VBox.margin>
+				</VBox>
+				<Button mnemonicParsing="false" onAction="#playAgain"
+					prefHeight="94.0" prefWidth="852.0" styleClass="menu-button"
+					text="Play Again" />
+				<Button mnemonicParsing="false" onAction="#returnToMenu"
+					prefHeight="94.0" prefWidth="852.0" styleClass="menu-button"
+					text="Main Menu" />
+			</children>
+		</VBox>
+	</center>
+</BorderPane>

@@ -36,7 +36,7 @@ public class SceneManager {
     private final Stage stage;
     private final GameController game;
     private final Group scaler = new Group();
-    private static final Set<String> NO_HUD = Set.of("MainMenu", "Settings", "GameOver");
+    private static final Set<String> NO_HUD = Set.of("MainMenu", "Settings", "GameOver", "Victory");
     
     private final StackPane designPane = new StackPane();
     private final StackPane letterbox = new StackPane(scaler);
