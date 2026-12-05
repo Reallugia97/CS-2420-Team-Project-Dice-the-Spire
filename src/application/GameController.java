@@ -76,6 +76,7 @@ public class GameController {
 		switch (mapGenerator.getType(vertex)) {
 			case SHOP -> sceneManager.switchTo("Shop");
 			case MYSTERY -> sceneManager.switchTo("MysteryEvent");
+			case REST -> sceneManager.switchTo("Rest");
 			default -> showMap();
 		}
 	}

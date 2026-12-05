@@ -1,6 +1,7 @@
 package ui;
 
 import application.GameController;
+
 import event.MysteryEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
