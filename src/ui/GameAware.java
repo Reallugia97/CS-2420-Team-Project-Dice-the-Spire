@@ -3,8 +3,8 @@ package ui;
 import application.GameController;
 
 /**
- * Implemented by FXML controllers that need to switch screens. Allows the scene
- * manager to be passed in.
+ * Implemented by FXML controllers that need to switch screens. Allows the gameController
+ *  to be passed in.
  * 
  * @author Sterling + Brayden
  */

@@ -21,6 +21,12 @@ import entity.Battle;
 import entity.Enemy;
 import entity.EnemyType;
 
+/**
+ * 	Manages the battle interface, including player actions, enemy information,
+ *  combat logs, and reward selection.
+ * 
+ * @author Brayden B
+ */
 public class BattleView implements GameAware {
 	
 	@FXML private ImageView backgroundImage;

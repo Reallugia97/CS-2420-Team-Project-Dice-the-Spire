@@ -9,6 +9,13 @@ import java.util.Random;
 import entity.Player.Stat;
 import event.EventType;
 
+/**
+ * Handles the reward system which has lists of different reward tiers
+ * this includes rewards dropped form enemies, and randomly generated 
+ * items from the lists into the shop. Applies the bonuses to the player 
+ * and describes difference.
+ * 
+ */
 public class Reward {
 	
 	public enum Tier {

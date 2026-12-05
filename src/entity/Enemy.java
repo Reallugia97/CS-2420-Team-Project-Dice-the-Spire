@@ -5,6 +5,12 @@ import java.util.Random;
 
 import entity.Player.Stat;
 
+/**
+ Manages an enemy's health, difficulty scaling,
+  combat actions, and current state.
+ * 
+ * @author sterling + Brayden
+ */
 public class Enemy {
 	
 	// Overall difficulty adjustment

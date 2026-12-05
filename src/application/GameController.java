@@ -14,6 +14,14 @@ import javafx.stage.Stage;
 import map.MapGenerator;
 import ui.MapView;
 
+/**
+ * Manages the overall progression of the game.
+ * Creates the player and map, tracks the player's
+ * location, and determines which screen or event
+ * should be displayed when a node is selected.
+ * 
+ * @author sterling + Brayden
+ */
 public class GameController {
 	
     private MapGenerator mapGenerator;

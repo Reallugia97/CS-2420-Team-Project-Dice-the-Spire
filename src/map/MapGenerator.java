@@ -10,9 +10,9 @@ import edu.princeton.cs.algs4.Digraph;
 import event.EventType;
 
 /**
- * TODO
+ * Generates a new Digraph map for every play through
  * 
- * @author Sterling + Brayden
+ * @author Brayden
  */
 public class MapGenerator {
 	

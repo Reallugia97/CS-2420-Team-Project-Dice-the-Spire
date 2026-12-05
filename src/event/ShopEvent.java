@@ -5,6 +5,9 @@ import java.util.List;
 import entity.Player;
 import entity.RewardItem;
 
+/**
+ * TODO
+ */
 public class ShopEvent extends Event {
 	
 	private List<RewardItem>[] stock;

@@ -4,7 +4,11 @@ import java.util.HashMap;
 import java.util.Map;
 
 import javafx.scene.image.Image;
-
+/**
+ * Allows ability to load images into differene events
+ * 
+ * @author sterling + Braydenq
+ */
 public final class ImageLoader {
 	
 	private static final Map<String, Image> CACHE = new HashMap<>();

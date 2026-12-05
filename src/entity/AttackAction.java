@@ -2,6 +2,12 @@ package entity;
 
 import java.util.Random;
 
+/**
+ * Describes and performs attacks by both Player and Enemies.
+ * 
+ * @author sterling + Brayden
+ */
+
 public record AttackAction(int diceCount, int diceSides, int bonus) implements EnemyAction {
 
 	private static final Random rng = new Random();

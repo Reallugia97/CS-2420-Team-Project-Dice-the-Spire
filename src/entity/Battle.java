@@ -8,6 +8,14 @@ import java.util.Random;
 
 import entity.Player.Stat;
 
+
+/**
+ * This Class handles the battle system giving the player 3 action and the enemy one
+ * tracks when the battle ends who won and which reward shall be distributed.
+ * 
+ * 
+ * @author Brayden
+ */
 public class Battle {
 	
 	public static final int ACTIONS_PER_TURN = 3;

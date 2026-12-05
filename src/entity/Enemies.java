@@ -5,6 +5,13 @@ import java.util.Random;
 
 import entity.Player.Stat;
 
+
+/**
+ * Creates enemy instances using predefined enemy
+ * attributes and difficulty tiers.
+ * 
+ * @author sterling + Brayden 
+ */
 public final class Enemies {
 	
 	private static final Random rng = new Random();

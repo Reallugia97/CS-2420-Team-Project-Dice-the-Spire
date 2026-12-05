@@ -2,7 +2,11 @@ package event;
 
 import entity.Player;
 import entity.Player.Stat;
-
+/**
+ * Handles dice upgrades and health restoration available during a rest event.
+ * 
+ * @author sterling + Brayden
+ */
 public class RestEvent extends Event {
 	
 	private int upgradeAmount = 2;
@@ -25,7 +29,7 @@ public class RestEvent extends Event {
 	}
 	
 	public void rest(Player player) {
-		player.heal(player.getMaxHealth() / 3);
+		player.heal(player.getMaxHealth() * 0.30);
 	}
 	
 	@Override

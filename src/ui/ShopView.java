@@ -15,7 +15,8 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 
 /**
- * Handles the logic for buttons and labels in the shop UI
+ * Manages the shop interface, item purchases,
+ * prices, and item availability.
  * 
  * @author Brayden + Sterling
  */

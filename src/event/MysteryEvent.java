@@ -10,7 +10,12 @@ import java.util.function.Supplier;
 import edu.princeton.cs.algs4.Queue;
 import entity.Player;
 import entity.Player.Stat;
-
+/**
+ *Selects mystery scenarios and manages player choices,
+ * rewards, and negative effects.
+ * 
+ * @author sterling + Brayden
+ */
 public class MysteryEvent extends Event {
 	
 	public enum Scenario {

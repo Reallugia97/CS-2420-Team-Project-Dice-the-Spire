@@ -6,9 +6,10 @@ import java.util.EnumMap;
 import java.util.Map;
 import java.util.Random;   
 /**
- * This class generates the all the things needed for the player to progress through the game
- * It stores and tracks information essential for the players journey through the game.
- * 
+ * Stores and manages the player's stats throughoy the game,
+ * including health, gold, block, dice sizes, and dice modifiers.
+ * Handles the player's combat actions and stat changes.
+ *
  * @author Sterling + Brayden
  */
 public class Player {
@@ -92,7 +93,7 @@ public class Player {
 	 * does not go over max health
 	 * @param i
 	 */
-	public void heal(int i) {
+	public void heal(double i) {
 		if(currentHealth + i > maxHealth)
 			currentHealth = maxHealth;
 		else {

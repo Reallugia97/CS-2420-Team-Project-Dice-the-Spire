@@ -2,6 +2,12 @@ package entity;
 
 import entity.Player.Stat;
 
+/**
+ * This class describes and performs debuff attacks which are specifically for 
+ * the enemy to use against the player
+ * 
+ * @author Brayden
+ */
 public record DebuffAction(Stat stat, double percent) implements EnemyAction {
 
 	private String statName() {

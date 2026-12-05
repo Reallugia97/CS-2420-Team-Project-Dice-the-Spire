@@ -3,7 +3,11 @@ package ui;
 import application.GameController;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
-
+/**
+ * 	Displays the game-over screen when the player dies and allows them to return to the main menu.
+ * 
+ * @author sterling + Brayden
+ */
 public class GameOver implements GameAware {
 	
 	private GameController game;

@@ -6,7 +6,7 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 
 /**
- * Handles the logic of the main menu buttons
+ * Handles the button actions of the main menu.
  * 
  * @author Sterling + Brayden
  */
@@ -14,16 +14,25 @@ public class MainMenu implements GameAware{
 	
 	private GameController game;
 	
+	/**
+	 * Starts new game
+	 */
 	@FXML
 	private void openMap() {
 		game.startNewGame();
 	}
 	
+	/**
+	 * Opens the settings
+	 */
 	@FXML
 	private void openSettings() {
 		game.showSettings();
 	}
 	
+	/**
+	 * Exits the game
+	 */
 	@FXML
 	private void quitGame() {
 		Platform.exit();

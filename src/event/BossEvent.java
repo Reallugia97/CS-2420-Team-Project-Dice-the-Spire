@@ -5,6 +5,9 @@ import java.util.List;
 import entity.Enemy;
 import entity.Player;
 
+/**
+ * TODO
+ */
 public class BossEvent extends Event {
 	
 	private List<Enemy>[] boss;

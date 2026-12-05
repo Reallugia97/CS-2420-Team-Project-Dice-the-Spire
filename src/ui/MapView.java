@@ -24,10 +24,10 @@ import javafx.scene.shape.Line;
 import map.MapGenerator;
 
 /**
- * Builds the map view and displays and handles the logic of the map digraph on
- * the screen.
+ * Builds and displays the directed graph representing the game
+ * map and handles player node selection.
  * 
- * @author Sterling + Brayden
+ * @author Brayden
  */
 public class MapView extends StackPane{
 	

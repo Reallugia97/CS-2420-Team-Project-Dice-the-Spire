@@ -9,6 +9,13 @@ import javafx.scene.control.ProgressBar;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
+/**
+ * Generates the HUD which displays all the stats like health, gold,
+ * and dice sizes for the player in the top left corner of every 
+ * screen, excluding menu, settings, and death screen.
+ * 
+ * @author Brayden
+ */
 public class HudView extends VBox {
 	
 	private static final String TEXT_STYLE = "-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #3b2a14;";
