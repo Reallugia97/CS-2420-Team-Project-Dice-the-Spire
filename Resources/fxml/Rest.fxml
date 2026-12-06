@@ -54,7 +54,7 @@
                <padding>
                   <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                </padding></Button>
-            <Button fx:id="rest" mnemonicParsing="false" onAction="#rest" prefHeight="50.0" prefWidth="400.0" style="-fx-background-color: #8b5a2b; -fx-background-radius: 6; -fx-border-color: #5a3d1e; -fx-border-width: 3; -fx-border-radius: 6;" styleClass="menu-button" text="Heal 30% of Health" textFill="#f5e6c4">
+            <Button fx:id="rest" mnemonicParsing="false" onAction="#rest" prefHeight="50.0" prefWidth="400.0" style="-fx-background-color: #8b5a2b; -fx-background-radius: 6; -fx-border-color: #5a3d1e; -fx-border-width: 3; -fx-border-radius: 6;" styleClass="menu-button" text="Heal 33% of Health" textFill="#f5e6c4">
                <font>
                   <Font size="28.0" />
                </font>

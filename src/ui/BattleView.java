@@ -11,7 +11,6 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.control.ScrollPane;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
@@ -71,8 +70,8 @@ public class BattleView implements GameAware {
 		this.enemy = battle.getEnemy();
 		
 		String weapon = player.getBestWeapon().name().toLowerCase();
-		backgroundImage.setImage(loadImage("/images/backgrounds/battle_background_" + weapon + ".png"));
-		enemyImage.setImage(loadImage("/images/enemies/" + enemy.getName().toLowerCase().replace(' ', '_') + ".png"));
+		backgroundImage.setImage(ImageLoader.load("/images/backgrounds/battle_background_" + weapon + ".png"));
+		enemyImage.setImage(ImageLoader.load("/images/enemies/" + enemy.getName().toLowerCase().replace(' ', '_') + ".png"));
 		
 		enemyNameLabel.setText(enemy.getName());
 		logLabel.setText(enemy.getTier() == EnemyType.BOSS ? "" : "A " + enemy.getName() + " appeared!");
@@ -203,10 +202,5 @@ public class BattleView implements GameAware {
 		}
 		rewardOverlay.setManaged(true);
 		rewardOverlay.setVisible(true);
-	}
-
-	private static Image loadImage(String path) {
-		var url = BattleView.class.getResource(path);
-		return url == null ? null : new Image(url.toExternalForm());
 	}
 }
