@@ -4,7 +4,6 @@ import application.GameController;
 import entity.Player;
 import entity.Player.Stat;
 
-
 /**
  * Handles the player's choices and button actions during a rest event.
  * 

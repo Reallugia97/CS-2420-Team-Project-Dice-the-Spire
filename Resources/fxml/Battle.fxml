@@ -48,7 +48,7 @@
 						<HBox alignment="CENTER_LEFT" spacing="16.0">
 							<children>
 								<ProgressBar fx:id="enemyHpBar" prefHeight="24.0"
-									prefWidth="300.0" progress="1.0" style="-fx-accent: #b3261e;" />
+									prefWidth="250.0" progress="1.0" style="-fx-accent: #b3261e;" />
 								<Label fx:id="enemyHpLabel"
 									style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #3b2a14;" />
 							</children>
