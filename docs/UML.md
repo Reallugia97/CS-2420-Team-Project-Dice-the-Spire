@@ -16,20 +16,24 @@ classDiagram
             +startNewGame() void
             +showMainMenu() void
             +showMap() void
-            +showSettings() void
+            -showGameOver() void
+            -startBattle(EnemyType tier) void
             +finishBattle() void
+            -onNodeSelected(int vertex) void
             +getPlayer() Player
             +getMysteryEvent() MysteryEvent
-            +getBattle() Battle
             +getCurrentFloor() int
+            +getBattle() Battle
         }
         class SceneManager {
             -double DESIGN_W
             -double DESIGN_H
+            -Set~String~ NO_HUD
             -HudView hud
             +bindHud(Player player) void
             +switchTo(String fxmlName) void
             +switchToAfterDelay(String fxmlName, double seconds) void
+            +setRoot(Parent root) void
             +setRoot(Parent root, boolean showHud) void
         }
     }
@@ -42,16 +46,21 @@ classDiagram
             -Map~Stat,Integer~ stats
             -Set~Weapon~ weapons
             -DiceRoll lastRoll
+            -boolean deathReported
+            -boolean holdUpdates
             +attack() int
             +defend() int
             +heal() int
-            +heal(int amount) void
-            +takeDamage(int amount) int
+            +heal(int i) void
+            +takeDamage(int i) int
             +addBlock(int amount) void
             +clearBlock() void
+            +getBlock() int
+            +getMaxHealth() int
+            +getCurrentHealth() int
+            +changeMaxHealth(int amount) void
             +get(Stat stat) int
             +change(Stat stat, int amount) void
-            +changeMaxHealth(int amount) void
             +getLastRoll() DiceRoll
             +addWeapon(Weapon weapon) void
             +getBestWeapon() Weapon
@@ -68,6 +77,7 @@ classDiagram
             ATTACK_MODIFIER
             HEAL_MODIFIER
             DEFEND_MODIFIER
+            +getMin() int
         }
         class Weapon {
             <<enumeration>>
@@ -81,6 +91,7 @@ classDiagram
             +int ACTIONS_PER_TURN$
             -Player player
             -Enemy enemy
+            -Map~Stat,Integer~ diceAtStart
             -List~DiceRoll~ rolls
             -int actionsLeft
             -boolean enemyTurnPending
@@ -92,11 +103,11 @@ classDiagram
             +heal() List~String~
             +enemyTurn() List~String~
             +drainRolls() List~DiceRoll~
+            +getEnemy() Enemy
             +isEnemyTurnPending() boolean
             +isOver() boolean
             +playerWon() boolean
             +getActionsLeft() int
-            +getEnemy() Enemy
             +getRewardOptions() List~RewardItem~
         }
         class Enemy {
@@ -113,11 +124,11 @@ classDiagram
             +takeDamage(int amount) void
             +isDead() boolean
             +getNextAction() EnemyAction
-            +getLastRoll() DiceRoll
             +getName() String
             +getTier() EnemyType
             +getMaxHealth() int
             +getCurrentHealth() int
+            +getLastRoll() DiceRoll
         }
         class Enemies {
             <<utility>>
@@ -187,6 +198,8 @@ classDiagram
             -int depth
             -Digraph graph
             -EventType[] types
+            -int[] levelOf
+            -int[] indexOf
             +generate() void
             +getDepth() int
             +levelOf(int v) int
@@ -217,6 +230,7 @@ classDiagram
             -String description
             -int redives
             -boolean finished
+            +fillPool() void
             +start(Player player) void
             +getScenario() Scenario
             +getDescription() String
@@ -235,13 +249,6 @@ classDiagram
             Supplier~String~ action
             +run() String
         }
-        class RestEvent {
-            -int upgradeAmount
-            +upgradeAttack(Player player) void
-            +upgradeHeal(Player player) void
-            +upgradeDefence(Player player) void
-            +rest(Player player) void
-        }
     }
 
     namespace ui {
@@ -250,8 +257,8 @@ classDiagram
             +setGame(GameController game) void
         }
         class MainMenu {
+            -GameController game
             -openMap() void
-            -openSettings() void
             -quitGame() void
         }
         class MapView {
@@ -263,16 +270,18 @@ classDiagram
             -Player player
             -Battle battle
             -Enemy enemy
-            -attack() void
-            -defend() void
-            -heal() void
             -act(Supplier action) void
             -resolve(Supplier action, Runnable then) void
-            -showDice(List~DiceRoll~ rolls, Runnable onDone) void
-            -showRewards() void
+            -show(List~String~ lines) void
+            -log(List~String~ lines) void
             -refresh() void
+            -showDice(List~DiceRoll~ rolls, Runnable onDone) void
+            -makeDie(DiceRoll roll, int value, Runnable onLanded) Label
+            -showRewards() void
         }
         class ShopView {
+            -GameController game
+            -Player player
             -List~RewardItem~ stock
             -List~RewardCard~ cards
             -List~Integer~ prices
@@ -281,29 +290,41 @@ classDiagram
             +exitShop() void
         }
         class MysteryView {
+            -GameController game
             -MysteryEvent event
             -showChoices() void
+            -titleOf(Scenario s) String
         }
         class RestView {
+            -GameController game
             -Player player
-            -RestEvent restEvent
+            -int upgradeAmount
             +upgradeAttack() void
             +upgradeHeal() void
             +upgradeDefence() void
             +rest() void
         }
+        class Victory {
+            -GameController game
+            -addDie(String name, int sides, int bonus) void
+            -playAgain() void
+            -returnToMenu() void
+        }
         class GameOver {
+            -GameController game
             -returnToMenu() void
         }
         class HudView {
             -Player player
             +bind(Player player) void
+            -refresh() void
         }
         class RewardCard {
             -RewardItem item
+            -Button button
             +refresh(Player player) void
-            +getButton() Button
             +getItem() RewardItem
+            +getButton() Button
         }
         class ImageLoader {
             <<utility>>
@@ -311,7 +332,6 @@ classDiagram
         }
     }
 
-    %% application
     Main ..> GameController : creates
     GameController *-- SceneManager
     GameController o-- Player
@@ -323,7 +343,6 @@ classDiagram
     SceneManager *-- HudView
     SceneManager ..> GameAware : passes GameController
 
-    %% entity
     Player *-- Stat
     Player *-- Weapon
     Player ..> DiceRoll : records last roll
@@ -348,19 +367,17 @@ classDiagram
     Reward ..> RewardItem
     Reward ..> Player : applies to
 
-    %% map and event
     MapGenerator --> EventType
     MysteryEvent *-- Scenario
     MysteryEvent *-- Choice
     MysteryEvent ..> Player
-    RestEvent ..> Player
 
-    %% ui
     GameAware <|.. MainMenu
     GameAware <|.. BattleView
     GameAware <|.. ShopView
     GameAware <|.. MysteryView
     GameAware <|.. RestView
+    GameAware <|.. Victory
     GameAware <|.. GameOver
     MapView --> MapGenerator
     MapView ..> EventType
@@ -371,7 +388,9 @@ classDiagram
     ShopView ..> RewardCard
     ShopView ..> Reward
     MysteryView --> MysteryEvent
-    RestView --> RestEvent
+    MysteryView ..> ImageLoader
+    RestView ..> Player : upgrades
+    Victory ..> Player : shows final dice
     RewardCard --> RewardItem
     HudView ..> Player : observes
 ```
