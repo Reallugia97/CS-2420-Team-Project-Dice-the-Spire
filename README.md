@@ -28,14 +28,16 @@ If Windows shows a "Windows protected your PC" warning, click **More info**, the
 
 If you get "Permission denied", run `chmod +x DiceTheSpire/bin/DiceTheSpire` and try again. Some file managers open the launcher in a text editor instead of running it, so starting it from a terminal as above is the most reliable way.
 
-### Mac (Apple Silicon)
+### Mac
 
-1. Download `DiceTheSpire-mac-arm64.zip`.
+1. Download the file that matches your Mac:
+   * `DiceTheSpire-mac-arm64.zip` for Apple Silicon (M1 or newer)
+   * `DiceTheSpire-mac-x64.zip` for Intel Macs
+
+   Not sure which you have? Click the Apple menu, then **About This Mac**. "Chip: Apple M..." means Apple Silicon, and "Processor: Intel" means Intel.
 2. Double-click the zip to extract it. You should get `DiceTheSpire.app`.
 3. Drag `DiceTheSpire.app` into your **Applications** folder (optional, but tidy).
 4. The first time you open it, **right-click** the app and choose **Open**, then click **Open** again in the dialog. macOS blocks unsigned apps from a plain double-click, and you only need to do this once.
-
-This build is for Macs with an Apple chip (M1 or newer). Not sure which you have? Click the Apple menu, then **About This Mac**: "Chip: Apple M..." means it will work. Intel Macs aren't supported by this download.
 
 If macOS says the app is "damaged and can't be opened", open Terminal and run the command below (adjust the path if you put the app somewhere else), then open it again:
 
